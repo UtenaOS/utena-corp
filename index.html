@@ -434,6 +434,17 @@ footer .muted {
   .productCard{ grid-template-columns: 1fr; }
 }
 
+/* footer contact link – underline free, minimal */
+.contact-link{
+  color: inherit;          /* muted のグレイをそのまま使う */
+  text-decoration: none;   /* 下線なし */
+  transition: color .15s ease;
+}
+
+.contact-link:hover{
+  color: rgba(255,255,255,.85);
+}
+
   </style>
 </head>
 
@@ -469,7 +480,7 @@ footer .muted {
 
       <p class="muted hero-desc">
         Utena株式会社は、人の「ひらめき」や「問い」、<br>
-        U判断の迷いを起点に、AIとデータの力で整理し、<br>
+        判断の迷いを起点に、AIとデータの力で整理し、<br>
         前に進める状態をつくる会社です。
       </p>
     </div>
@@ -523,7 +534,8 @@ footer .muted {
         <img class="productLogo" src="/products/seller-navi.png" alt="Seller Navi ロゴ">
         <h3>Seller Navi</h3>
         <p class="muted">
-          EC／フリマ領域において「何を選ぶべきか分からない」という迷いを、<br>
+          EC／フリマ領域において<br>
+          「何を選ぶべきか分からない」という迷いを、<br>
           データと可視化で整理し、判断材料を提示します。
         </p>
 
@@ -549,7 +561,8 @@ footer .muted {
         <img class="productLogo" src="/products/utena-link.png" alt="utena-link ロゴ">
         <h3>Utena Link</h3>
         <p class="muted">
-          人のひらめきや問い、思考の過程を記録し、AIと共に育てていく仕組み。<br>
+          人のひらめきや問い、思考の過程を記録し、<br>
+          AIと共に育てていく仕組み。<br>
           答えを急がず、考え続けるプロセスを肯定します。
         </p>
 
@@ -615,7 +628,7 @@ footer .muted {
 <!-- FOOTER -->
 <footer>
   <div class="container">
-    <p class="en gold">Utena INC.</p>
+    <p class="en gold">Utena Inc.</p>
 
     <p class="muted">
       人とAIが、共に考え、共に進む未来をつくる。
@@ -623,7 +636,7 @@ footer .muted {
 
     <!-- ★ここを追加 -->
     <p class="muted" style="margin-top:16px">
-      Contact: <a href="mailto:contact@utenaos.com">contact@utenaos.com</a>
+      Contact: <a class="contact-link" href="mailto:contact@utenaos.com">contact@utenaos.com</a>
     </p>
 
     <p class="muted" style="margin-top:32px;font-size:12px">

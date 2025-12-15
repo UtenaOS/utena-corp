@@ -434,6 +434,17 @@ footer .muted {
   .productCard{ grid-template-columns: 1fr; }
 }
 
+/* footer contact link – underline free, minimal */
+.contact-link{
+  color: inherit;          /* muted のグレイをそのまま使う */
+  text-decoration: none;   /* 下線なし */
+  transition: color .15s ease;
+}
+
+.contact-link:hover{
+  color: rgba(255,255,255,.85);
+}
+
   </style>
 </head>
 
@@ -612,7 +623,7 @@ footer .muted {
 <!-- FOOTER -->
 <footer>
   <div class="container">
-    <p class="en gold">Utena INC.</p>
+    <p class="en gold">Utena Inc.</p>
 
     <p class="muted">
       Building a future where humans and AI think together.
@@ -620,7 +631,7 @@ footer .muted {
 
     <!-- ★ここを追加 -->
     <p class="muted" style="margin-top:16px">
-      Contact: <a href="mailto:contact@utenaos.com">contact@utenaos.com</a>
+      Contact: <a class="contact-link" href="mailto:contact@utenaos.com">contact@utenaos.com</a>
     </p>
 
     <p class="muted" style="margin-top:32px;font-size:12px">
