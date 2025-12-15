@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <title>Utena Inc.｜人とAIが、共に考え、共に進む未来をつくる</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Utena株式会社は、人の思考と判断をAIとデータで支え、前に進める状態をつくる会社です。" />
+
+  <!-- Google-like minimal font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =================================================
+   Utena Inc. Minimalist Design System
+   Google-like Simplicity / Calm / Trust
+   ※ HTML構造・文言は一切変更しない
+================================================= */
+
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f8f9fa;
+  --text: #3c4043;
+  --text-heading: #202124;
+  --muted: #5f6368;
+  --gold: #c5a028;
+  --gold-bg: rgba(212, 175, 55, 0.08);
+  --line: #e8eaed;
+  --accent-blue: #e8f0fe;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Noto Sans JP', sans-serif;
+
+  background:
+    url("/media/hero-flow.png") right -120px top 120px / 920px auto no-repeat,
+    radial-gradient(circle at 70% 5%, var(--accent-blue), transparent 50%),
+    radial-gradient(circle at 10% 120%, #FAFAFA, transparent 55%);
+  background-color: var(--bg);
+
+  color: var(--text);
+  line-height: 1.8;
+  padding-top: 72px;
+  overflow-x: hidden;
+}
+
+body::before{
+  content:"";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(255,255,255,0.78); /* 数字を小さく→画像が濃く / 大きく→薄く */
+  z-index: -1;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--text-heading);
+}
+
+/* --------------------------------
+   Layout / Spacing
+--------------------------------- */
+
+section,
+footer {
+  padding: 120px 24px;
+  scroll-margin-top: 96px; /* anchorずれ防止 */
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* --------------------------------
+   Typography
+--------------------------------- */
+
+.en {
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.05em;
+}
+
+.gold {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--text-heading);
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(32px, 5vw, 56px);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(24px, 3.5vw, 32px);
+  margin-bottom: 40px;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+p {
+  margin-bottom: 24px;
+}
+
+/* --------------------------------
+   UI Elements
+--------------------------------- */
+
+.divider {
+  height: 1px;
+  background: var(--line);
+  margin: 80px 0;
+  border: none;
+}
+
+.pill {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  background-color: var(--gold-bg);
+  margin-bottom: 24px;
+  transition: background-color 0.3s ease;
+}
+
+.pill:hover {
+  background-color: rgba(212, 175, 55, 0.15);
+}
+
+/* --------------------------------
+   Navigation
+--------------------------------- */
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+  z-index: 100;
+}
+
+nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+nav img {
+  height: 28px;
+  opacity: 0.9;
+}
+
+nav .right {
+  display: flex;
+  gap: 32px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+nav .right a:hover {
+  color: var(--gold);
+}
+
+/* --------------------------------
+   Section Decorations
+--------------------------------- */
+
+/* ===== HERO ===== */
+.hero{
+  min-height: calc(100vh - 72px);
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(circle at 70% 20%, var(--accent-blue), transparent 60%),
+    radial-gradient(circle at 10% 80%, #FAFAFA, transparent 40%);
+  background-color: var(--bg);
+
+  /* ←★これを足す */
+  padding-bottom: 40px;
+}
+
+.hero-inner{
+  max-width: 960px;   /* ← 1200 → 960 にする */
+  margin: 0 auto;
+  padding: 96px 24px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero-text h1{
+  margin: 32px 0;
+}
+
+.hero-desc{
+  max-width: 520px;   /* ← 560だと今は崩れてる。520で3行に寄せる */
+  line-height: 1.9;
+}
+
+/* Hero image (PC) */
+.hero-visual{
+  justify-self: end;        /* 右に逃がす */
+  margin-right: -16px;     /* 少しはみ出させる */
+}
+
+.hero-visual img{
+  width: 100%;
+  max-width: 480px;        /* サイズ */
+  opacity: 0.72;           /* 主張を下げる */
+  border-radius: 6px;      /* 柔らかくする */
+  display: block;
+}
+
+/* SP */
+@media (max-width: 768px){
+  .hero-inner{
+    grid-template-columns: 1fr;
+    padding: 80px 20px;
+  }
+
+  .hero-visual{
+    justify-self: end;
+    margin-top: 32px;
+    text-align: center;
+  }
+
+  .hero-visual img{
+    max-width: 360px;
+    margin: 0 auto;
+  }
+}
+
+/* Philosophy（Heroとの境目を自然にする） */
+#philosophy{
+  background: rgba(255,255,255,0.65);
+
+  /* 上端を透明→白へフェード */
+  background-image: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.0),
+    rgba(255,255,255,0.65) 180px
+  );
+
+  /* ←ここが本命：上の余白を減らして“白い空白ドーン”を消す */
+  padding-top: 72px;
+}
+
+/* ★ここから追記：Philosophy Visual Block（A案・最終） */
+/* Philosophy Visual Block（章の扉用・最終） */
+.philosophy-visual{
+  margin: 72px 0 56px;        /* 章の区切りとして余白を強く */
+}
+
+.philosophy-visual img{
+  width: 100%;
+  max-height: 360px;          /* ← これが超重要。巨大化防止 */
+  object-fit: cover;
+  display: block;
+  border-radius: 8px;
+}
+
+/* 章タイトル（コピー） */
+.philosophy-caption{
+  margin: 32px 0 48px;        /* 本文としっかり切る */
+  font-size: 20px;
+  color: var(--text-heading);
+  letter-spacing: 0.04em;
+  line-height: 1.7;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+/* ★ここまで追記 */
+
+#products h3 {
+  position: relative;
+  padding-left: 16px;
+}
+
+#products h3::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background-color: var(--gold);
+}
+
+/* Founder layout */
+.founderGrid{
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.founderPhoto{
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+/* Mobile */
+@media (max-width: 768px){
+  .founderGrid{
+    grid-template-columns: 1fr;
+  }
+  .founderPhoto{
+    max-width: 280px;
+  }
+}
+
+/* Footer */
+footer {
+  background: #202124;
+  color: #f1f3f4;
+  padding: 80px 24px;
+  font-size: 14px;
+}
+
+footer .muted {
+  color: #9aa0a6;
+}
+
+/* --------------------------------
+   Responsive
+--------------------------------- */
+
+@media (max-width: 768px) {
+  section,
+  footer {
+    padding: 80px 20px;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  nav .right {
+    display: none;
+  }
+}
+
+/* Products logos  ← ★ここから追記 */
+.productLogo{
+  height: 80px;      /* ロゴサイズ（現在は大きめ） */
+  width: auto;
+  display: block;
+   margin: 0 0 14px 0; /* 少しだけ余白も増やす */
+  opacity: .95;
+}
+/* ★ここまで追記 */
+
+/* Products cards */
+.productCard{
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.productShot{
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 10px;
+  display:block;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.productMeta{
+  min-width: 0;
+}
+
+.productCta{
+  display:inline-block;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--text-heading);
+  background: #fff;
+}
+
+.productCta:hover{
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* responsive */
+@media (max-width: 768px){
+  .productCard{ grid-template-columns: 1fr; }
+}
+
+  </style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:12px">
+      <img src="/utena-logo.png" alt="Utena logo">
+      <strong class="en" style="letter-spacing:.25em">Utena</strong>
+    </div>
+    <div class="right en muted">
+      <a href="#philosophy">PHILOSOPHY</a>
+      <a href="#products">PRODUCTS</a>
+      <a href="#about">ABOUT</a>
+      <a href="/" class="muted">JP</a> | <a href="/en/" class="muted">EN</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <span class="pill en gold">HUMANS × AI</span>
+
+      <h1>
+        人とAIが、<br>
+        共に考え、共に<br>
+        進む未来をつくる
+      </h1>
+
+      <p class="muted hero-desc">
+        Utena株式会社は、人の「ひらめき」や「問い」、<br>
+        U判断の迷いを起点に、AIとデータの力で整理し、<br>
+        前に進める状態をつくる会社です。
+      </p>
+    </div>
+
+    <div class="hero-visual">
+      <img src="/media/hero-flow.png" alt="思考と分岐のイメージ">
+    </div>
+  </div>
+</header>
+
+<!-- PHILOSOPHY -->
+<section id="philosophy">
+  <div class="container">
+    <h2>なぜ、私たちが存在するのか</h2>
+
+    <!-- Philosophy Visual -->
+     <div class="philosophy-visual">
+      <img src="/philosophy/philosophy-space.png" alt="考えるための、場所をつくる。">
+      <p class="philosophy-caption">
+        考えるための、場所をつくる。
+      </p>
+     </div>
+
+    <p class="muted" style="max-width:760px">
+      AIは非常に優秀です。膨大な知識を持ち、人が知らないことを教えてくれる。<br>
+      一方で、文脈を忘れ、時に誤り、人の意図を正確に汲み取れないこともあります。
+    </p>
+    <p class="muted" style="max-width:760px">
+      それでも私たちは、AIは人が適切に向き合い、マネジメントすることで、<br>
+      最良のパートナーになり得ると考えています。
+    </p>
+    <p>
+      <strong>重要なのは、AIに判断を委ねることではなく、<br>
+      人が判断できる状態をつくること。</strong>
+    </p>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="container">
+    <h2>プロダクト</h2>
+
+    <!-- Seller Navi -->
+    <div class="productCard">
+      <div>
+        <img class="productShot" src="/products/seller-navi-dashboard.png" alt="Seller Navi ダッシュボード">
+      </div>
+
+      <div class="productMeta">
+        <img class="productLogo" src="/products/seller-navi.png" alt="Seller Navi ロゴ">
+        <h3>Seller Navi</h3>
+        <p class="muted">
+          EC／フリマ領域において「何を選ぶべきか分からない」という迷いを、<br>
+          データと可視化で整理し、判断材料を提示します。
+        </p>
+
+       <a class="productCta"
+          href="https://lp.seller-navi.utenaos.com/"      
+          target="_blank"
+          rel="noopener">
+          詳細を見る →
+      </a>
+
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- utena-link -->
+    <div class="productCard">
+      <div>
+        <img class="productShot" src="/products/utena-link-ui.png" alt="utena-link 思考ログUI">
+      </div>
+
+      <div class="productMeta">
+        <img class="productLogo" src="/products/utena-link.png" alt="utena-link ロゴ">
+        <h3>Utena Link</h3>
+        <p class="muted">
+          人のひらめきや問い、思考の過程を記録し、AIと共に育てていく仕組み。<br>
+          答えを急がず、考え続けるプロセスを肯定します。
+        </p>
+
+        <a class="productCta"
+           href="https://lp.utena-link.utenaos.com/"
+           target="_blank"
+           rel="noopener">
+          詳細を見る →
+        </a>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOUNDER / COMPANY -->
+<section id="about">
+  <div class="container">
+    <h2>創業者について</h2>
+
+<div class="founderGrid">
+  <div>
+    <img class="founderPhoto" src="/about/founder-placeholder.png" alt="創業者写真（準備中）">
+  </div>
+
+  <div>
+    <p class="muted" style="max-width:760px">
+      創業者は、人の内面や判断と向き合う世界と、企業活動を支えるバックオフィスの世界、
+      その両方を経験してきました。<br>
+      その経験が、AIを「答えを出す存在」ではなく、
+      「判断を支える存在」として設計するUtenaの思想につながっています。
+    </p>
+
+    <p class="muted" style="max-width:760px">
+      創業者は、答えを出してもらうことよりも「問いと向き合い続ける時間」が、
+      人の判断を最も強くすると考えています。<br>
+      そのためUtenaでは、効率や自動化を最優先せず、
+      思考が整理され、納得して決断できる状態をつくることを重視しています。
+    </p>
+
+    <p class="muted" style="max-width:760px">
+      正解がすぐに求められる時代だからこそ、
+      立ち止まって考える時間そのものが、最も価値のある資源になると考えています。
+    </p>
+  </div>
+</div>
+    <!-- ★ここまで -->
+
+    <div class="divider"></div>
+
+    <h2>会社概要</h2>
+    <p><strong>会社名：</strong>Utena株式会社（Utena Inc.）</p>
+    <p><strong>設立：</strong>2025年10月6日</p>
+    <p><strong>代表者：</strong>代表取締役 鎌谷 哲平</p>
+    <p><strong>所在地：</strong>福岡県大野城市つつじヶ丘3丁目15番6号</p>
+    <p><strong>事業内容：</strong><br>
+      AIを活用した思考・判断・記憶支援プロダクトの企画・開発・提供
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p class="en gold">Utena INC.</p>
+
+    <p class="muted">
+      人とAIが、共に考え、共に進む未来をつくる。
+    </p>
+
+    <!-- ★ここを追加 -->
+    <p class="muted" style="margin-top:16px">
+      Contact: <a href="mailto:contact@utenaos.com">contact@utenaos.com</a>
+    </p>
+
+    <p class="muted" style="margin-top:32px;font-size:12px">
+      © 2025 Utena Inc. All rights reserved.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
