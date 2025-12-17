@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8" />
-  <title>Utena Inc.｜人とAIが、共に考え、共に進む未来をつくる</title>
+  <title>Utena株式会社｜「考える」を再構築する会社</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Utena株式会社は、人の思考と判断をAIとデータで支え、前に進める状態をつくる会社です。" />
 
@@ -446,6 +446,17 @@ footer .muted {
 }
 
   </style>
+
+  <!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YNB0FSBJM3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YNB0FSBJM3');
+</script>
+
 </head>
 
 <body>
@@ -481,7 +492,7 @@ footer .muted {
       <p class="muted hero-desc">
         Utena株式会社は、人の「ひらめき」や「問い」、<br>
         判断の迷いを起点に、AIとデータの力で整理し、<br>
-        前に進める状態をつくる会社です。
+        「考える」を再構築する会社です。
       </p>
     </div>
 
@@ -539,13 +550,15 @@ footer .muted {
           データと可視化で整理し、判断材料を提示します。
         </p>
 
-       <a class="productCta"
-          href="https://lp.seller-navi.utenaos.com/"      
-          target="_blank"
-          rel="noopener">
-          詳細を見る →
+       <a
+        class="productCta"
+        href="https://lp.seller-navi.utenaos.com/?utm_source=utenaos&utm_medium=referral&utm_campaign=corp_cta"
+        target="_blank"
+        rel="noopener"
+        onclick="gtag('event', 'outbound_click', { event_category: 'outbound', event_label: 'seller_navi_lp_cta' });"
+      >
+        詳細を見る →
       </a>
-
       </div>
     </div>
 
@@ -636,7 +649,12 @@ footer .muted {
 
     <!-- ★ここを追加 -->
     <p class="muted" style="margin-top:16px">
-      Contact: <a class="contact-link" href="mailto:contact@utenaos.com">contact@utenaos.com</a>
+      Contact:
+      <a
+        class="contact-link"
+        href="mailto:contact@utenaos.com"
+        onclick="gtag('event', 'mailto_click', { event_category: 'contact', event_label: 'footer_contact' });"
+      >contact@utenaos.com</a>
     </p>
 
     <p class="muted" style="margin-top:32px;font-size:12px">

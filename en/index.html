@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Utena Inc. | A place for thinking, together with AI</title>
+  <title>Utena Inc. | Rebuilding How People Think</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Utena builds products that help people think clearly and move forward with confidence—together with AI." />
+  <meta name="description" content="Utena builds products that help people think clearly and make confident decisions by rebuilding how people think with AI and data.">
 
   <!-- Google-like minimal font -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -446,6 +446,17 @@ footer .muted {
 }
 
   </style>
+
+  <!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YNB0FSBJM3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YNB0FSBJM3');
+</script>
+
 </head>
 
 <body>
@@ -478,9 +489,9 @@ footer .muted {
       </h1>
 
       <p class="muted hero-desc">
-        Utena builds products that help people think clearly<br>
-        and move forward with confidence.<br>
-        We design systems that support human judgment—never replace it.
+        Utena builds products for clear thinking<br>
+        and confident decisions.<br>
+        <strong>We rebuild how people think.</strong>
       </p>
     </div>
 
@@ -537,13 +548,15 @@ footer .muted {
           By visualizing market data and competition, it turns uncertainty into clear decisions.
         </p>
 
-       <a class="productCta"
-          href="https://lp.seller-navi.utenaos.com/"      
-          target="_blank"
-          rel="noopener">
-          Learn more →
+       <a
+        class="productCta"
+        href="https://lp.seller-navi.utenaos.com/?utm_source=utenaos&utm_medium=referral&utm_campaign=corp_cta"
+        target="_blank"
+        rel="noopener"
+        onclick="gtag('event', 'outbound_click', { event_category: 'outbound', event_label: 'seller_navi_lp_cta' });"
+      >
+        Learn more →
       </a>
-
       </div>
     </div>
 
@@ -631,7 +644,12 @@ footer .muted {
 
     <!-- ★ここを追加 -->
     <p class="muted" style="margin-top:16px">
-      Contact: <a class="contact-link" href="mailto:contact@utenaos.com">contact@utenaos.com</a>
+      Contact:
+      <a
+        class="contact-link"
+        href="mailto:contact@utenaos.com"
+        onclick="gtag('event', 'mailto_click', { event_category: 'contact', event_label: 'footer_contact' });"
+      >contact@utenaos.com</a>
     </p>
 
     <p class="muted" style="margin-top:32px;font-size:12px">
