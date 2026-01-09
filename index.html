@@ -333,7 +333,12 @@ nav .right a:hover {
   display: grid;
   grid-template-columns: 240px 1fr;
   gap: 28px;
-  align-items: start;
+  align-items: flex-start; /* ←ここだけ変える */
+}
+
+/* Founder: 文章の開始位置を写真と揃える */
+.founderGrid p:first-child{
+  margin-top: 0;
 }
 
 .founderPhoto{
@@ -343,6 +348,7 @@ nav .right a:hover {
   border-radius: 12px;
   border: 1px solid var(--line);
   background: #fff;
+  display: block; /* ←これ追加 */
 }
 
 /* Mobile */
