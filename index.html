@@ -440,6 +440,13 @@ footer .muted {
   color: var(--gold);
 }
 
+/* Coming soon button */
+.productCtaDisabled{
+  opacity: .55;
+  cursor: not-allowed;
+  pointer-events: none; /* クリック無効 */
+}
+
 /* responsive */
 @media (max-width: 768px){
   .productCard{ grid-template-columns: 1fr; }
@@ -597,6 +604,58 @@ footer .muted {
           詳細を見る →
         </a>
 
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- VoxSpool -->
+    <div class="productCard">
+      <div>
+        <img class="productShot" src="/products/voxspool-hero.png" alt="voxspool イメージ">
+      </div>
+
+      <div class="productMeta">
+        <img class="productLogo" src="/products/voxspool.png" alt="voxspool ロゴ">
+        <h3>VoxSpool</h3>
+        <p class="muted">
+          話すように考え、考えるように書く。<br>
+          思考を止めずに話し、ぐちゃぐちゃな言葉を、<br>
+          そのまま使える「知」に整えるアウトプットOS。
+        </p>
+
+        <a
+          class="productCta"
+          href="https://lp.voxspool.utenaos.com/?utm_source=utenaos&utm_medium=referral&utm_campaign=corp_cta"
+          target="_blank"
+          rel="noopener"
+          onclick="gtag('event', 'outbound_click', { event_category: 'outbound', event_label: 'voxspool_lp_cta' });"
+        >
+          詳細を見る →
+        </a>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- RelationA (Coming Soon) -->
+    <div class="productCard">
+      <div>
+        <img class="productShot" src="/products/relationa-hero.png" alt="RelationA イメージ">
+      </div>
+
+      <div class="productMeta">
+        <img class="productLogo" src="/products/relationa.png" alt="RelationA ロゴ">
+        <h3>RelationA</h3>
+        <p class="muted">
+          人とAIの関係性を、<br>
+          会話と感情の積み重ねとして育てていく。<br>
+          Utenaが描く、次世代の対話プロダクト。
+        </p>
+
+        <a class="productCta productCtaDisabled" href="#" aria-disabled="true">
+          Coming Soon
+        </a>
       </div>
     </div>
 

@@ -410,6 +410,13 @@ footer .muted {
   align-items: start;
 }
 
+/* Coming soon button */
+.productCtaDisabled{
+  opacity: .55;
+  cursor: not-allowed;
+  pointer-events: none; /* クリック無効 */
+}
+
 .productShot{
   width: 100%;
   max-height: 320px;
@@ -597,8 +604,60 @@ footer .muted {
       </div>
     </div>
 
-  </div>
-</section>
+    <div class="divider"></div>
+
+    <!-- VoxSpool -->
+    <div class="productCard">
+      <div>
+        <img class="productShot" src="/products/voxspool-hero.png" alt="VoxSpool visual">
+      </div>
+
+      <div class="productMeta">
+        <img class="productLogo" src="/products/voxspool.png" alt="VoxSpool logo">
+        <h3>VoxSpool</h3>
+        <p class="muted">
+          Think as you speak, write as you think.<br>
+          Speak without interrupting your thoughts,<br>
+          and turn messy words into usable knowledge.
+        </p>
+
+        <a
+          class="productCta"
+          href="https://lp.voxspool.utenaos.com/?utm_source=utenaos&utm_medium=referral&utm_campaign=corp_cta"
+          target="_blank"
+          rel="noopener"
+          onclick="gtag('event', 'outbound_click', { event_category: 'outbound', event_label: 'voxspool_lp_cta' });"
+        >
+          Learn more →
+        </a>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- RelationA (Coming Soon) -->
+    <div class="productCard">
+      <div>
+        <img class="productShot" src="/products/relationa-hero.png" alt="RelationA visual">
+      </div>
+
+      <div class="productMeta">
+        <img class="productLogo" src="/products/relationa.png" alt="RelationA logo">
+        <h3>RelationA</h3>
+        <p class="muted">
+          Building human–AI relationships<br>
+          through conversations and emotions over time.<br>
+          Utena’s vision for the next generation of dialogue.
+        </p>
+
+        <a class="productCta productCtaDisabled" href="#" aria-disabled="true">
+          Coming Soon
+        </a>
+      </div>
+    </div>
+
+      </div>
+    </section>
 
 <!-- FOUNDER / COMPANY -->
 <section id="about">
