@@ -213,6 +213,18 @@
   .sample-box ul{margin-bottom:20px}
   .sample-note{font-size:14px; color:var(--ink-3); margin-top:16px}
 
+  /* Pricing */
+  .pricing-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; align-items:stretch; margin-top:6px}
+  .price-card{
+    background:var(--bg-soft); border:1px solid var(--line);
+    padding:26px 24px; display:flex; flex-direction:column;
+  }
+  .price-card.featured{border:2px solid var(--accent); padding:25px 23px}
+  .price-name{font-weight:700; font-size:1rem; margin:0}
+  .price{font-family: Georgia, "Times New Roman", Times, serif; font-size:2.15rem; line-height:1; font-weight:700; margin:10px 0 4px}
+  .price-desc{color:var(--ink-2); font-size:.96rem; line-height:1.6; margin:10px 0 22px}
+  .price-card .btn{width:100%; margin-top:auto}
+
   footer{padding:34px 0 48px}
   footer p{font-size:14.5px; color:var(--ink-3); margin:0 0 6px}
   footer .brand{color:var(--ink); font-weight:700; font-size:15px}
@@ -225,6 +237,7 @@
     h2{font-size:25px}
     section{padding:36px 0}
     .fit-grid{grid-template-columns:1fr}
+    .pricing-grid{grid-template-columns:1fr}
     .steps li{grid-template-columns:34px 1fr; gap:12px}
     .step-n{font-size:22px}
     .big-figure{font-size:26px}
@@ -503,12 +516,26 @@
   <section aria-labelledby="editions-h">
     <h2 id="editions-h">Editions and prices</h2>
     <p>Prices in USD; Kit and Pro are one-time purchases.</p>
-    <ul>
-      <li><strong>Free sample — $0</strong> — <a href="https://utena4.gumroad.com/l/krrpoz">Get the free sample on Gumroad →</a></li>
-      <li><strong>Kit — $59</strong> — <a href="https://utena4.gumroad.com/l/vtaxbe">DELNIVA Kit on Gumroad →</a></li>
-      <li><strong>Pro — $99</strong> — <a href="https://utena4.gumroad.com/l/yxhfur">DELNIVA Pro on Gumroad →</a></li>
-    </ul>
-    <p>Pro includes the Expiry Sweep Pro bonus described above.</p>
+    <div class="pricing-grid">
+      <article class="price-card">
+        <p class="price-name">Free sample</p>
+        <p class="price">$0</p>
+        <a class="btn btn-secondary" href="https://utena4.gumroad.com/l/krrpoz">Download free</a>
+      </article>
+
+      <article class="price-card featured">
+        <p class="price-name">Kit</p>
+        <p class="price">$59</p>
+        <a class="btn" href="https://utena4.gumroad.com/l/vtaxbe">Get the Kit</a>
+      </article>
+
+      <article class="price-card">
+        <p class="price-name">Pro</p>
+        <p class="price">$99</p>
+        <p class="price-desc">Pro includes the Expiry Sweep Pro bonus described above.</p>
+        <a class="btn btn-secondary" href="https://utena4.gumroad.com/l/yxhfur">Get Pro</a>
+      </article>
+    </div>
   </section>
 
   <!-- SAMPLE -->
