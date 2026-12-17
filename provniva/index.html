@@ -272,6 +272,13 @@
       .price li{ padding:5px 0 5px 20px; position:relative; }
       .price li::before{ content:"—"; position:absolute; left:0; color:var(--verdict); }
       .price .cta{ margin-top:auto; }
+      .price .cta a{
+        display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:12.5px; letter-spacing:.08em;
+        border:1.5px solid var(--ink); color:var(--ink); padding:10px 16px; text-transform:uppercase; text-decoration:none;
+      }
+      .price .cta a:hover{ background:var(--ink); color:#fff; }
+      .price.hot .cta a{ background:var(--verdict); border-color:var(--verdict); color:#fff; }
+      .price.hot .cta a:hover{ background:var(--ink); border-color:var(--ink); }
       .soon{
         display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:12.5px; letter-spacing:.08em;
         border:1.5px dashed var(--ink-3); color:var(--ink-2); padding:10px 16px; text-transform:uppercase;
@@ -552,7 +559,7 @@
               <li>pace_gate.py, working code</li>
               <li>Ledger templates</li>
             </ul>
-            <div class="cta"></div>
+            <div class="cta"><a href="https://utena4.gumroad.com/l/imqgpv">Get the free sample →</a></div>
           </div>
           <div class="price hot">
             <span class="tier">PROVNIVA Kit</span>
@@ -563,7 +570,7 @@
               <li>Failure ratchet + cost gate</li>
               <li>Proposal forms with pre-declared criteria (F2P / P2P)</li>
             </ul>
-            <div class="cta"></div>
+            <div class="cta"><a href="https://utena4.gumroad.com/l/zalxi">Get PROVNIVA Kit on Gumroad →</a></div>
           </div>
           <div class="price">
             <span class="tier">PROVNIVA Pro</span>
@@ -574,7 +581,7 @@
               <li>Anonymized worked examples</li>
               <li>Evidence appendix — measurements in progress, updated with the results (a null result included)</li>
             </ul>
-            <div class="cta"></div>
+            <div class="cta"><a href="https://utena4.gumroad.com/l/wbdqds">Get PROVNIVA Pro on Gumroad →</a></div>
           </div>
         </div>
         <p class="src-note">Prices in USD, one-time. The mechanism is files and discipline — no subscription, no per-seat rent, nothing phones home, the loop runs entirely on your side.</p>
