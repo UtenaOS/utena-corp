@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>PROVNIVA — Every change earns its place.</title>
+    <meta name="description" content="PROVNIVA is a self-evolution loop kit for AI agents. Changes are proposed freely — but adopted only after blind judging and a statistical gate. Every change earns its place." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root{
+        --bg:#eceef2;
+        --bg-raise:#f7f8fa;
+        --panel:#ffffff;
+        --ink:#131722;
+        --ink-2:#3c4356;
+        --ink-3:#6a7285;
+        --line:#c9cedb;
+        --line-soft:#dde0e9;
+        --navy:#0d1120;
+        --navy-2:#151b31;
+        --navy-line:#2b3350;
+        --paper-on-navy:#e8eaf3;
+        --dim-on-navy:#9aa3c0;
+        --verdict:#d8402a;      /* stamp red */
+        --verdict-soft:#fbe9e5;
+        --adopt:#1d7a4f;
+        --adopt-soft:#e3f2e9;
+        --hold:#9a6a00;
+        --hold-soft:#faf0d7;
+        --accent:#31449e;       /* docket indigo */
+        --accent-soft:#e4e8f8;
+        --chart-grid:#d5d9e4;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0a0c12;
+          --bg-raise:#10131c;
+          --panel:#141826;
+          --ink:#e9ebf2;
+          --ink-2:#b9bfd0;
+          --ink-3:#8a91a6;
+          --line:#2c3247;
+          --line-soft:#232839;
+          --navy:#070910;
+          --navy-2:#0d1019;
+          --navy-line:#262c44;
+          --paper-on-navy:#e8eaf3;
+          --dim-on-navy:#8b94b3;
+          --verdict:#ff6a52;
+          --verdict-soft:#3a1d17;
+          --adopt:#4cc084;
+          --adopt-soft:#14301f;
+          --hold:#e0aa3e;
+          --hold-soft:#33270c;
+          --accent:#93a5f5;
+          --accent-soft:#1b2242;
+          --chart-grid:#262b3f;
+        }
+      }
+
+      *{ box-sizing:border-box; }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0;
+        background:var(--bg);
+        color:var(--ink);
+        font-family:"Archivo","Noto Sans JP",system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;
+        font-size:16px;
+        line-height:1.65;
+        -webkit-font-smoothing:antialiased;
+      }
+      .mono{ font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace; }
+      a{ color:var(--accent); }
+      ::selection{ background:var(--verdict); color:#fff; }
+
+      .wrap{ max-width:1120px; margin:0 auto; padding:0 20px; }
+
+      /* ---------- HERO : the docket ---------- */
+      .hero{
+        background:
+          repeating-linear-gradient(0deg, transparent 0 47px, rgba(120,135,190,.10) 47px 48px),
+          repeating-linear-gradient(90deg, transparent 0 47px, rgba(120,135,190,.10) 47px 48px),
+          var(--navy);
+        color:var(--paper-on-navy);
+        border-bottom:4px solid var(--verdict);
+      }
+      .hero-top{
+        display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;
+        padding:18px 0 0;
+        font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+        color:var(--dim-on-navy);
+      }
+      .hero-top .case b{ color:var(--paper-on-navy); font-weight:600; }
+      .hero-top nav{ display:flex; gap:4px; flex-wrap:wrap; }
+      .hero-top nav a{
+        color:var(--dim-on-navy); text-decoration:none; padding:10px 10px; min-height:36px; display:inline-flex; align-items:center;
+      }
+      .hero-top nav a:hover{ color:#fff; }
+      .hero-main{ padding:52px 0 30px; }
+      .wordmark{
+        font-weight:900; letter-spacing:.01em; line-height:.95;
+        font-size:clamp(56px, 13vw, 148px);
+        margin:0;
+      }
+      .wordmark .v{ color:var(--verdict); }
+      .hero-sub{
+        display:flex; gap:28px; flex-wrap:wrap; align-items:flex-end; margin-top:22px;
+      }
+      .tagline{
+        font-size:clamp(22px, 3.4vw, 34px); font-weight:800; line-height:1.25; margin:0; max-width:560px;
+      }
+      .tagline em{ font-style:normal; color:var(--verdict); }
+      .hero-lede{ max-width:520px; color:var(--dim-on-navy); font-size:16.5px; margin:0; }
+      .hero-lede b{ color:var(--paper-on-navy); }
+      .hero-meta{
+        display:flex; gap:0; flex-wrap:wrap; margin:38px 0 0; border:1px solid var(--navy-line);
+        font-family:"IBM Plex Mono",monospace;
+      }
+      .hero-meta div{ padding:12px 18px; border-right:1px solid var(--navy-line); }
+      .hero-meta div:last-child{ border-right:none; }
+      .hero-meta .k{ display:block; font-size:10.5px; letter-spacing:.16em; color:var(--dim-on-navy); text-transform:uppercase; }
+      .hero-meta .n{ display:block; font-size:19px; font-weight:600; color:#fff; margin-top:2px; }
+      .hero-meta .n.red{ color:var(--verdict); }
+
+      /* ---------- GATE CONSOLE ---------- */
+      .console-sec{ padding:44px 0 8px; }
+      .console{
+        background:var(--panel); border:1px solid var(--line); border-top:6px solid var(--ink);
+        box-shadow:0 18px 40px rgba(10,14,30,.10);
+      }
+      .console-head{
+        display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;
+        padding:16px 22px; border-bottom:1px solid var(--line-soft);
+      }
+      .console-head h2{ margin:0; font-size:19px; font-weight:800; letter-spacing:.01em; }
+      .console-head .file{ font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-3); }
+      .scenarios{ display:flex; gap:10px; flex-wrap:wrap; padding:18px 22px 4px; }
+      .scn{
+        appearance:none; cursor:pointer; text-align:left;
+        border:1.5px solid var(--line); background:var(--bg-raise); color:var(--ink);
+        padding:12px 16px; min-height:52px; flex:1 1 200px;
+        font-family:inherit;
+      }
+      .scn .t{ display:block; font-weight:800; font-size:14.5px; }
+      .scn .d{ display:block; font-size:12.5px; color:var(--ink-3); margin-top:2px; line-height:1.45; }
+      .scn[aria-pressed="true"]{ border-color:var(--ink); background:var(--accent-soft); box-shadow:inset 0 0 0 1px var(--ink); }
+      .run-row{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; padding:14px 22px 6px; }
+      .run-btn{
+        appearance:none; cursor:pointer; border:none;
+        background:var(--verdict); color:#fff; font-family:inherit; font-weight:800; font-size:15px;
+        padding:0 26px; min-height:48px; letter-spacing:.04em;
+      }
+      .run-btn:disabled{ opacity:.45; cursor:default; }
+      .run-note{ font-size:13px; color:var(--ink-3); font-family:"IBM Plex Mono",monospace; }
+      .console-body{ display:grid; grid-template-columns:1.65fr 1fr; gap:0; margin-top:10px; border-top:1px solid var(--line-soft); }
+      .chart-cell{ padding:18px 22px; border-right:1px solid var(--line-soft); }
+      .chart-cell svg{ width:100%; height:auto; display:block; }
+      .readout{ padding:18px 22px; display:flex; flex-direction:column; gap:14px; }
+      .stamp{
+        align-self:flex-start;
+        font-family:"IBM Plex Mono",monospace; font-weight:600; letter-spacing:.18em;
+        border:3px solid var(--ink-3); color:var(--ink-3);
+        padding:8px 16px; font-size:19px; transform:rotate(-3deg);
+        text-transform:uppercase; border-radius:3px; background:transparent;
+      }
+      .stamp.adopt{ border-color:var(--adopt); color:var(--adopt); background:var(--adopt-soft); }
+      .stamp.reject{ border-color:var(--verdict); color:var(--verdict); background:var(--verdict-soft); }
+      .stamp.hold{ border-color:var(--hold); color:var(--hold); background:var(--hold-soft); }
+      .readout dl{ margin:0; display:grid; grid-template-columns:auto 1fr; gap:5px 16px; font-family:"IBM Plex Mono",monospace; font-size:13px; }
+      .readout dt{ color:var(--ink-3); }
+      .readout dd{ margin:0; font-weight:600; text-align:right; }
+      .flag{
+        display:none; font-family:"IBM Plex Mono",monospace; font-size:12.5px; font-weight:600;
+        background:var(--verdict-soft); color:var(--verdict); border:1px dashed var(--verdict); padding:8px 12px;
+      }
+      .flag.on{ display:block; }
+      .log{
+        border-top:1px solid var(--line-soft); padding:12px 22px 18px;
+        font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--ink-2);
+        max-height:132px; overflow:auto; white-space:pre-wrap;
+      }
+      .log .ok{ color:var(--adopt); font-weight:600; }
+      .log .bad{ color:var(--verdict); font-weight:600; }
+      .console-foot{ padding:0 22px 18px; font-size:12.5px; color:var(--ink-3); }
+
+      /* ---------- SECTIONS ---------- */
+      section.block{ padding:64px 0 8px; }
+      .sec-head{ display:flex; align-items:baseline; gap:16px; border-bottom:2px solid var(--ink); padding-bottom:10px; margin-bottom:26px; }
+      .sec-head .no{ font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--verdict); font-weight:600; }
+      .sec-head h2{ margin:0; font-size:clamp(24px,3.6vw,34px); font-weight:900; letter-spacing:.005em; }
+      .sec-head .jp{ margin-left:auto; font-family:"Noto Sans JP",sans-serif; color:var(--ink-3); font-size:13px; font-weight:500; }
+      p.lede{ font-size:17.5px; max-width:760px; color:var(--ink-2); }
+      p.lede b{ color:var(--ink); }
+
+      .stat-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:26px; }
+      .stat{
+        background:var(--panel); border:1px solid var(--line); padding:20px;
+        border-top:5px solid var(--verdict);
+      }
+      .stat .big{ font-size:clamp(30px,4.4vw,44px); font-weight:900; line-height:1; font-family:"IBM Plex Mono",monospace; letter-spacing:-.01em; }
+      .stat .cap{ margin-top:10px; font-size:13.5px; color:var(--ink-2); line-height:1.55; }
+      .stat:nth-child(2){ border-top-color:var(--ink); }
+      .stat:nth-child(3){ border-top-color:var(--accent); }
+      .src-note{ font-size:12.5px; color:var(--ink-3); margin-top:12px; font-family:"IBM Plex Mono",monospace; }
+
+      /* cycle stepper */
+      .cycle{ display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 18px; }
+      .stage{
+        appearance:none; cursor:pointer; font-family:"IBM Plex Mono",monospace; font-size:13px; font-weight:600;
+        border:1.5px solid var(--line); background:var(--panel); color:var(--ink-2);
+        padding:0 14px; min-height:44px; letter-spacing:.06em;
+      }
+      .stage small{ display:block; font-size:10px; letter-spacing:.14em; color:var(--ink-3); font-weight:400; }
+      .stage[aria-pressed="true"]{ background:var(--ink); color:var(--bg-raise); border-color:var(--ink); }
+      .stage[aria-pressed="true"] small{ color:var(--ink-3); }
+      .stage-panel{
+        background:var(--panel); border:1px solid var(--line); border-left:6px solid var(--verdict);
+        padding:22px 24px; min-height:118px;
+      }
+      .stage-panel h3{ margin:0 0 6px; font-size:18px; font-weight:800; }
+      .stage-panel p{ margin:0; color:var(--ink-2); max-width:820px; }
+      .stage-panel .borrow{ margin-top:10px; font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-3); }
+
+      /* two-col lists */
+      .cols{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+      .card{ background:var(--panel); border:1px solid var(--line); padding:22px; }
+      .card h3{ margin:0 0 10px; font-size:16.5px; font-weight:800; }
+      .card ul{ margin:0; padding:0; list-style:none; }
+      .card li{ padding:7px 0 7px 22px; position:relative; color:var(--ink-2); font-size:14.5px; border-bottom:1px dashed var(--line-soft); }
+      .card li:last-child{ border-bottom:none; }
+      .card li::before{ content:"▸"; position:absolute; left:2px; color:var(--verdict); font-weight:700; }
+      .card li b{ color:var(--ink); }
+      .card p{ color:var(--ink-2); font-size:14.5px; margin:0 0 8px; }
+
+      /* failure ledger */
+      .ledger{ border:1px solid var(--line); background:var(--panel); }
+      .ledger-row{ display:grid; grid-template-columns:110px 1fr auto; gap:18px; padding:18px 22px; border-bottom:1px solid var(--line-soft); align-items:start; }
+      .ledger-row:last-child{ border-bottom:none; }
+      .ledger-row .id{ font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--ink-3); padding-top:3px; }
+      .ledger-row h3{ margin:0 0 4px; font-size:15.5px; font-weight:800; }
+      .ledger-row p{ margin:0; font-size:14px; color:var(--ink-2); }
+      .verdict-chip{
+        font-family:"IBM Plex Mono",monospace; font-size:11px; font-weight:600; letter-spacing:.1em;
+        border:2px solid var(--verdict); color:var(--verdict); padding:4px 9px; transform:rotate(-2deg);
+        white-space:nowrap; text-transform:uppercase;
+      }
+      .verdict-chip.green{ border-color:var(--adopt); color:var(--adopt); }
+
+      /* evidence bars */
+      .bars{ display:grid; gap:12px; }
+      .bar-row{ background:var(--panel); border:1px solid var(--line); padding:18px 22px; display:grid; grid-template-columns:1fr auto; gap:8px 20px; align-items:center; }
+      .bar-row .what{ font-weight:800; font-size:16px; }
+      .bar-row .detail{ grid-column:1; color:var(--ink-2); font-size:14px; }
+      .bar-row .target{ font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:22px; }
+      .bar-row .status{ grid-column:2; grid-row:1 / span 2; align-self:center; font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.1em; border:1.5px solid var(--hold); color:var(--hold); padding:5px 10px; text-transform:uppercase; white-space:nowrap; }
+
+      /* pricing */
+      .prices{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; align-items:stretch; }
+      .price{ background:var(--panel); border:1px solid var(--line); padding:24px; display:flex; flex-direction:column; }
+      .price.hot{ border:2px solid var(--ink); box-shadow:8px 8px 0 var(--verdict); }
+      .price .tier{ font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3); }
+      .price .amt{ font-size:34px; font-weight:900; margin:8px 0 2px; font-family:"IBM Plex Mono",monospace; }
+      .price .amt small{ font-size:14px; color:var(--ink-3); font-weight:400; }
+      .price ul{ margin:14px 0 20px; padding:0; list-style:none; font-size:14px; color:var(--ink-2); }
+      .price li{ padding:5px 0 5px 20px; position:relative; }
+      .price li::before{ content:"—"; position:absolute; left:0; color:var(--verdict); }
+      .price .cta{ margin-top:auto; }
+      .soon{
+        display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:12.5px; letter-spacing:.08em;
+        border:1.5px dashed var(--ink-3); color:var(--ink-2); padding:10px 16px; text-transform:uppercase;
+      }
+
+      footer{ margin-top:76px; background:var(--navy); color:var(--dim-on-navy); border-top:4px solid var(--verdict); }
+      .foot-in{ padding:38px 0 30px; }
+      .series{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:22px; }
+      .series span{
+        font-family:"IBM Plex Mono",monospace; font-size:12.5px; letter-spacing:.1em;
+        border:1px solid var(--navy-line); padding:9px 14px; color:var(--paper-on-navy);
+      }
+      .series span.here{ border-color:var(--verdict); color:#fff; background:rgba(216,64,42,.16); }
+      footer p{ font-size:13px; max-width:720px; margin:0 0 8px; }
+      footer .fine{ font-size:12px; color:#6d7694; font-family:"IBM Plex Mono",monospace; }
+
+      @media (max-width:760px){
+        .console-body{ grid-template-columns:1fr; }
+        .chart-cell{ border-right:none; border-bottom:1px solid var(--line-soft); }
+        .stat-row, .prices, .cols{ grid-template-columns:1fr; }
+        .ledger-row{ grid-template-columns:1fr; gap:8px; }
+        .verdict-chip{ justify-self:start; }
+        .bar-row{ grid-template-columns:1fr; }
+        .bar-row .status{ grid-column:1; grid-row:auto; justify-self:start; }
+        .hero-meta div{ flex:1 1 40%; border-bottom:1px solid var(--navy-line); }
+        .sec-head .jp{ display:none; }
+      }
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ============ HERO ============ -->
+    <header class="hero">
+      <div class="wrap">
+        <div class="hero-top">
+          <span class="case">CASE FILE — <b>SELF-EVOLUTION, ON TRIAL</b></span>
+          <nav>
+            <a href="#gate">The Gate</a>
+            <a href="#problem">The Problem</a>
+            <a href="#cycle">The Loop</a>
+            <a href="#evidence">Evidence</a>
+            <a href="#pricing">Pricing</a>
+          </nav>
+        </div>
+        <div class="hero-main">
+          <h1 class="wordmark">PROV<span class="v">NIVA</span></h1>
+          <div class="hero-sub">
+            <p class="tagline">Every change <em>earns</em> its place.</p>
+            <p class="hero-lede">A self-evolution loop kit for AI agents — Muse, Codex, Hermes, or your own. Your agent may <b>propose</b> anything. It may <b>adopt</b> only what survives blind judging and a statistical gate. Everything else is filed, not shipped.</p>
+          </div>
+          <div class="hero-meta" aria-label="Key facts">
+            <div><span class="k">False-adoption cap</span><span class="n">α = 0.05</span></div>
+            <div><span class="k">Adoption threshold</span><span class="n">e ≥ 20</span></div>
+            <div><span class="k">Greedy gate</span><span class="n red">ABOLISHED</span></div>
+            <div><span class="k">Runs on</span><span class="n">Any provider</span></div>
+            <div><span class="k">Your evidence</span><span class="n">Your files</span></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ GATE CONSOLE ============ -->
+    <div class="wrap console-sec" id="gate">
+      <div class="console">
+        <div class="console-head">
+          <h2>Exhibit A — The Gate, Live</h2>
+          <span class="file">pace_gate.py · sequential paired test · α declared before the run</span>
+        </div>
+        <div class="scenarios" role="group" aria-label="Choose a scenario">
+          <button class="scn" data-scn="improve" aria-pressed="true">
+            <span class="t">A real improvement</span>
+            <span class="d">Paired scores rise consistently, cost +8.1%</span>
+          </button>
+          <button class="scn" data-scn="noise" aria-pressed="false">
+            <span class="t">Pure noise</span>
+            <span class="d">True mean gain: zero — a greedy gate would still adopt this</span>
+          </button>
+          <button class="scn" data-scn="regress" aria-pressed="false">
+            <span class="t">A regression in disguise</span>
+            <span class="d">Scores slip while unit cost jumps +41%</span>
+          </button>
+        </div>
+        <div class="run-row">
+          <button class="run-btn" id="runBtn">▶ Run the gate</button>
+          <span class="run-note" id="runNote">24 paired trials · threshold e ≥ 20 · cost flag at +25%</span>
+        </div>
+        <div class="console-body">
+          <div class="chart-cell">
+            <svg id="chart" viewBox="0 0 560 260" role="img" aria-label="Chart of the e-value as paired trials accumulate">
+              <g id="grid"></g>
+              <line id="threshLine" x1="44" x2="548" y1="0" y2="0" stroke="var(--verdict)" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <text id="threshText" x="548" y="0" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--verdict)">e = 20 · adoption line</text>
+              <path id="ePath" fill="none" stroke="var(--accent)" stroke-width="2.5" d=""/>
+              <circle id="eDot" r="4.5" fill="var(--accent)" cx="-10" cy="-10"/>
+              <text x="44" y="252" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-3)">paired trial →</text>
+              <text x="10" y="30" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-3)">e</text>
+            </svg>
+          </div>
+          <div class="readout">
+            <div class="stamp" id="stamp">Awaiting trial</div>
+            <dl>
+              <dt>pairs seen</dt><dd id="roPairs">0 / 24</dd>
+              <dt>e-value</dt><dd id="roE">1.00</dd>
+              <dt>mean Δ score</dt><dd id="roDelta">—</dd>
+              <dt>unit cost Δ</dt><dd id="roCost">—</dd>
+            </dl>
+            <div class="flag" id="costFlag">⚠ COST_FLAG — unit cost +41% exceeds the +25% line. A human must explicitly approve the cost, whatever the score says.</div>
+            <p style="margin:0;font-size:13px;color:var(--ink-3)">The gate never sees who proposed the change, and the proposer never sees the scoring. That wall is the product.</p>
+          </div>
+        </div>
+        <div class="log" id="log" aria-live="polite">Gate idle. Pick a scenario and run it — watch what the noise case does to a gate that only asks “did the score go up?”</div>
+        <p class="console-foot">Demonstration with simulated paired data, run through the same sequential e-value logic (PACE-style gate) that operates on the authors' own loop. On the real loop this exact code returned ADOPT at e = 21.47 for a genuine improvement — and stopped a +0.004 noise drift that the old greedy ratchet would have kept.</p>
+      </div>
+    </div>
+
+    <!-- ============ 01 PROBLEM ============ -->
+    <section class="block" id="problem">
+      <div class="wrap">
+        <div class="sec-head"><span class="no">01</span><h2>“Score went up, keep it” is a broken judge</h2><span class="jp">貪欲ゲートの誤採用</span></div>
+        <p class="lede">Most self-improving agent setups use a ratchet: try a change, keep it if the score rises. It feels rigorous. Measured against a proper sequential test, it is a machine for adopting luck. An independent 2026 study of self-modifying agents (the PACE paper) put numbers on the greedy gate:</p>
+        <div class="stat-row">
+          <div class="stat">
+            <div class="big">30–42%</div>
+            <p class="cap">of adoptions were <b>false</b> — kept even though the change brought no real improvement, when a real improvement existed to find.</p>
+          </div>
+          <div class="stat">
+            <div class="big">72–100%</div>
+            <p class="cap">false-adoption rate when there was <b>no real improvement at all</b> — the gate still “found” 13–21 phantom wins per run.</p>
+          </div>
+          <div class="stat">
+            <div class="big">≤ α</div>
+            <p class="cap">what a sequential e-value gate guarantees instead: the probability of adopting a dud stays under the α <b>you declare in advance</b> — here, 0.05.</p>
+          </div>
+        </div>
+        <p class="src-note">Source: PACE (2026), sequential hypothesis testing for self-modification adoption. Figures as reported in the paper; the greedy gate it measured is the same “keep if score rises” rule PROVNIVA replaces.</p>
+        <p class="lede" style="margin-top:22px">Add the quieter failures: the proposer grading its own homework, judges from the same model family nodding along, order effects flipping majority votes, and evaluators whose targets leak to the agent being evaluated. PROVNIVA treats judging as an instrument to be <b>calibrated</b>, not a vibe to be trusted.</p>
+      </div>
+    </section>
+
+    <!-- ============ 02 CYCLE ============ -->
+    <section class="block" id="cycle">
+      <div class="wrap">
+        <div class="sec-head"><span class="no">02</span><h2>The loop, stage by stage</h2><span class="jp">8段階のサイクル</span></div>
+        <div class="cycle" id="cycleBtns" role="group" aria-label="Loop stages"></div>
+        <div class="stage-panel">
+          <h3 id="stageTitle"></h3>
+          <p id="stageBody"></p>
+          <p class="borrow" id="stageBorrow"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 WHAT'S INSIDE / LENS B ============ -->
+    <section class="block" id="inside">
+      <div class="wrap">
+        <div class="sec-head"><span class="no">03</span><h2>What ships in the box</h2><span class="jp">同梱物</span></div>
+        <div class="cols">
+          <div class="card">
+            <h3>The machinery</h3>
+            <ul>
+              <li><b>PROTOCOL.md</b> — the full 8-stage cycle as a provider-neutral procedure any agent can run</li>
+              <li><b>pace_gate.py</b> — the sequential paired-test gate, working code, α and cost line declared up front</li>
+              <li><b>Sensor spec</b> — a JSONL trace schema that turns your agent's work into evidence</li>
+              <li><b>Ledgers</b> — cycle ledger, failure ledger, correction log with taxonomy, judge-calibration record</li>
+              <li><b>metrics.md</b> — the six loop metrics plus judge false-pass rate and realized false-adoption rate</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Why the platforms won't sell you this</h3>
+            <p>Built-in self-learning — session dreaming, memories, auto-tuning — ships as a reason to <b>stay inside one provider</b>. It is not built to leave with you, and its judging is not built to be audited by you.</p>
+            <p>PROVNIVA's claim is narrower and checkable: <b>neutral</b> (runs across providers), <b>judged</b> (blind, calibrated, statistically gated), <b>portable</b> (every ledger and proof is a file on your disk). Not “they don't do self-learning” — they do. They don't do <i>this</i>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 FAILURE LEDGER ============ -->
+    <section class="block" id="ledger">
+      <div class="wrap">
+        <div class="sec-head"><span class="no">04</span><h2>From the failure ledger</h2><span class="jp">失敗台帳より</span></div>
+        <p class="lede">Every rejected change becomes a permanent constraint, not a forgotten embarrassment. Three real entries from the authors' own operation, anonymized:</p>
+        <div class="ledger" style="margin-top:20px">
+          <div class="ledger-row">
+            <span class="id">F-001</span>
+            <div>
+              <h3>The value-swap that passed string matching</h3>
+              <p>A figure changed from 38% to 83% while the old value still existed elsewhere in the document — a plain text gate waved it through. The fix (current-vs-superseded value checking against the source) is now a standing rule, cited every time the gate runs.</p>
+            </div>
+            <span class="verdict-chip">Constraint filed</span>
+          </div>
+          <div class="ledger-row">
+            <span class="id">F-002</span>
+            <div>
+              <h3>“Exists” mistaken for “executed”</h3>
+              <p>A component was reported as working because it was present and correctly shaped. It had never actually run. Verification now requires an execution receipt, not an inspection.</p>
+            </div>
+            <span class="verdict-chip">Constraint filed</span>
+          </div>
+          <div class="ledger-row">
+            <span class="id">F-003</span>
+            <div>
+              <h3>The silently ignored flag</h3>
+              <p>A worker tool accepted two options and quietly dropped one, wasting a full audit run on the wrong task. Tools in the loop now get a marker-word test: prove the instruction arrived before the work counts.</p>
+            </div>
+            <span class="verdict-chip green">Rule adopted</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05 EVIDENCE ============ -->
+    <section class="block" id="evidence">
+      <div class="wrap">
+        <div class="sec-head"><span class="no">05</span><h2>The evidence plan — declared before measuring</h2><span class="jp">事前宣言した合格ライン</span></div>
+        <p class="lede">Free and cheap self-evolution kits sell the loop. Nobody sells the <b>numbers</b>. So the bar was written down first, and the authors' own loop is being measured against it. If nothing clears the bar, that gets reported too — that is what the gate is for.</p>
+        <div class="bars" style="margin-top:22px">
+          <div class="bar-row">
+            <span class="what">Human correction rate</span>
+            <span class="target">−20%</span>
+            <span class="detail">Fewer corrections per task after judged adoption, against the pre-period baseline.</span>
+            <span class="status">Measuring</span>
+          </div>
+          <div class="bar-row">
+            <span class="what">Cost per task</span>
+            <span class="target">−15%</span>
+            <span class="detail">Across at least two task types, paired before/after, same gate.</span>
+            <span class="status">Measuring</span>
+          </div>
+          <div class="bar-row">
+            <span class="what">Ratchet captures</span>
+            <span class="target">≥ 3</span>
+            <span class="detail">Real regressions caught and converted into permanent constraints.</span>
+            <span class="status">Measuring</span>
+          </div>
+        </div>
+        <p class="src-note">Current version: v1.0 (2026-12-08), with the CAL Handover Addendum added to the Kit and Pro editions on 2026-12-15. On sale now — prices in USD, one-time. The Pro tier's evidence appendix opens with the measurement in progress and is updated with the measured results — including a null result, if that is what the gate returns.</p>
+      </div>
+    </section>
+
+    <!-- ============ 05B MEASURED: THIRD LOOP ============ -->
+    <section class="block" id="measured-loop">
+      <div class="wrap">
+        <div class="sec-head"><span class="no">05B</span><h2>Measured: the third learning loop</h2></div>
+        <p style="max-width:820px;color:var(--ink-2)">In our own test series for the third learning loop — procedures that improve from failure data — a handover procedure accumulated over four measured attempts (revisions adopted under blind judging, a contrast rule added after a value-confusion failure, and a mechanical citation gate added after a citation-omission failure) was frozen and compared against the original fixed procedure over 40 handovers of one evolving fictional project state (27 frozen facts, 12 fixed questions, one receiver — Yukimi, gpt-6-luna; one run, n=1 — fresh context per handover, profile kept resident and updated by deltas). The conditions of that run included the following: the material was the fourth change trajectory of the project — a different change series from the first three attempts; tokens were counted with tiktoken cl100k_base; the protocol (v6) was frozen before the run; every handover was checked by the canonical DELNIVA checker (the fix15 build) in its CAL-H mode, with completeness scored under the P2b′ definition; six citation-omission baits were sealed into the protocol alongside the six traps; the accumulated procedure carried a contrast rule — whenever two or more core facts of the same type changed in a single handover, the sender had to attach a contrast block pairing each changed fact's ID with its old value and its new value; and every miss was classified solely by the adopted mechanical classifier — no cause was judged by a language model anywhere in the run — with record completeness held: all 80 operative events were classifiable, and UNCLASSIFIABLE was 0. The classification was executed twice, and the two outputs were byte-identical. The accumulated procedure used 29.7% fewer marginal tokens in total (32.4% lower per-handover cost across the final eight) and 15.0% fewer under full accounting — the full-accounting figure is under a declared residency extension that charges resident material once at installation; under the frozen definition that re-charges resident material at every handover, the full-accounting figures of this run cannot be carried over unchanged.</p>
+        <p style="max-width:820px;color:var(--ink-2)">Recall was 480/480 in both arms, all six sealed traps were passed (five same-type-change traps and a three-core-change mega-trap with an unchanged decoy), and the accumulated procedure had zero procedure-caused, zero receiver-caused and zero citation-omission events under a deterministic miss classifier. One counted miss stands in the record: in the accumulated procedure's first handover, completeness scored 26/27 because a shared value ("not started"), correctly cited where it belonged to one frozen fact, was also counted as damage to another — a value-span matching artifact (class (c) under the classifier), not a procedure, receiver, or citation event. The first three attempts did not meet their pre-declared pass conditions; each changed the design rather than re-rolling the same conditions, and those nulls stand.</p>
+        <p style="max-width:820px;color:var(--ink-2)">Learning is not free, and the figures above are not net of its cost. The learning investment measured in the first attempt was 39,132 tokens (verification re-runs and blind judging), and the recovery point for that attempt was estimated at roughly 249 handovers; that estimate belongs to the first attempt, and no recovery is claimed for this series. The fourth run's citation gate had to pass dual checker-seat verification before the run, and that seat-side verification cost is unmeasured — it is not included in the figures above, and unmeasured is not zero. Within the run itself, the gate's operating cost was local execution only: zero LLM tokens and zero repair tokens.</p>
+        <p style="max-width:820px;color:var(--ink-2)">Two honest limits: the citation gate never had to catch a draft in this run — every draft was already citation-clean, so its catching ability rests on its self-tests and independent checker-seat verification, not on a live catch — and the contrast rule's preventive effect remains unverified, because the control arm also passed every trap. The measured arms were a test harness (resident machinery, a procedure text, and a gate program), not the shipped PROVNIVA product; this is a measurement of the procedure-learning method PROVNIVA is built on, under stated conditions, not a guarantee for other workloads.</p>
+      </div>
+    </section>
+
+    <!-- ============ 05C THREE LOOPS TOGETHER ============ -->
+    <section class="block" id="three-loops">
+      <div class="wrap">
+        <div class="sec-head"><span class="no">05C</span><h2>The three loops, measured together</h2></div>
+        <p style="max-width:820px;color:var(--ink-2)">PROVNIVA's procedure learning is one of three learning loops in the CAL family — verification (DELNIVA), memory (BALNIVA), and procedure learning (PROVNIVA), carried on CAL-H, the handover format of CAL, Utena's common language for AI-to-AI handoffs (specification open and published free at github.com/UtenaOS/cal-spec). We measured the three loops running together, not just separately, in a combined-use run frozen in advance. The workload was a new codebase ("shiftlog", a staff-shift logging CLI) carried through 12 consecutive sessions per arm, each session executed by a fresh-context receiver (Yukimi, gpt-6-luna; one run, n=1; tokens counted with tiktoken cl100k_base), with 68 tracked facts and 65 hidden acceptance tests frozen before the run and never shown to the session executors.</p>
+        <p style="max-width:820px;color:var(--ink-2)">The three arms: NL (the control) — prose notes, fully re-read and fully re-written every session, with no gate and no procedure; FULL — CAL-H transport (a resident profile, current-value-only state, and per-session delta envelopes), the canonical DELNIVA checker in gate mode on every commit (its pass list is the canonical values of the facts confirmed up to that session; on FAIL, one repair pass only, and the second verdict is final), and a procedure that may be revised only from recorded failure data, through a mechanical procedure gate (which mechanically verifies that each revision's cited failure records exist and are still unaddressed, that the six bracketed headings and the protected line survive, and that the text actually changed); CAL-FIXED — the identical stack with the procedure frozen at v1 for all 12 sessions. The seed's equivalence was machine-verified before the run (all arms contained the seed's facts, 20/20).</p>
+        <p style="max-width:820px;color:var(--ink-2)">One accounting limit applies to every figure here: the session executors' own LLM token consumption could not be observed by the harness and is excluded from all accountings — the same limitation as the earlier measurement series. In full accounting (resident material charged once, at installation), FULL cost 10,747 tokens against NL's 27,207 (−60.5%); in the final four sessions' marginal accounting, FULL cost 493 against NL's 12,337 (−96.0%). Task success was 11/12 in both FULL and NL, and recall was 60/60 in both — scored under the frozen protocol-v2 semantic scoring (frozen acceptable forms plus a normaliser; no item in any arm reached the blind-judging stage). The single failed task in every arm was task 6: its frozen acceptance-test fixture conflicts with a duplicate rule imposed by the same file, making the expected IDs unreachable, so all arms failed the same test identically (64/65 in the final regression) — disclosed in the report. Under a hostile frozen accounting that re-charges the full state every session, FULL still cost less than NL (21,262 vs 27,207). One result cuts the other way and is part of the record: CAL-FIXED cost 7,654 in full accounting — less than FULL's 10,747 (FULL was 40.4% more expensive). Of that 3,093-token gap, the learning loop's own price — the three procedure revisions' evolution input packs and procedure deltas — accounts for 3,075 tokens; the remaining 18 is a post-repair state-size difference. And the failures those revisions learned from (two early gate misses) never recurred in either arm, so within these 12 sessions the learning loop did not pay for itself. We therefore claim the combined stack, measured — and no synergy increment from this run. The arms in this run were a test harness implementing the three methods, not the three shipped products used together. The separate per-loop measurements stand unchanged beside this one; no figure here is merged with theirs.</p>
+        <p style="max-width:820px;color:var(--ink-2)">A third accounting is reported alongside the two above, as a secondary reference only — it was not used for scoring: under read-and-write accounting, NL cost 49,777 tokens, FULL 4,726, and CAL-FIXED 3,658. In this accounting too, the identical stack with the procedure frozen was cheaper: CAL-FIXED's 3,658 came in below FULL's 4,726.</p>
+        <p style="max-width:820px;color:var(--ink-2)">One frozen-design tension is part of the record. In session 3, when a task superseded a seed behaviour, the executors in both CAL arms deleted the superseded seed FACTS line from the state file — but the frozen gate pass list still contained that string, so the gate reported the miss, and session 3's gate ended in a final FAIL in both CAL arms; what the single repair pass could not restore was restored by session 4's repair, and every gate passed thereafter. The tension sits in the frozen design: the pass list could not express a supersession. These are gate verdicts, distinct from task acceptance — the session-3 FAIL did not affect task acceptance.</p>
+        <p style="max-width:820px;color:var(--ink-2)">The three methods are also operated together as one working discipline — the complete CAL edition (cal-stack). Its defining rules select per situation rather than switching everything on always: a handover that is small or one-off stays in natural language, because CAL's fixed costs do not pay in that band; the machinery is applied in the bands where the measurements say it pays. That selection is part of the discipline's own definition, not a fourth product.</p>
+      </div>
+    </section>
+
+    <!-- ============ 06 PRICING ============ -->
+    <section class="block" id="pricing">
+      <div class="wrap">
+        <div class="sec-head"><span class="no">06</span><h2>Pricing</h2><span class="jp">価格</span></div>
+        <p class="lede" style="margin-bottom:22px">Priced in USD, like the market it sells into — and priced like a tool, not a platform. Agent platforms rent you their tooling at <b>$39 per seat, every month</b>, and the evidence stays on their cloud. PROVNIVA is <b>$59, once</b>: the gate, the ledgers and the proof live in files you own, on whatever provider you run. One false adoption the gate stops — a change your agent would have drifted on for weeks — costs more than the Kit.</p>
+        <div class="prices">
+          <div class="price">
+            <span class="tier">Free sample</span>
+            <div class="amt">$0</div>
+            <ul>
+              <li>The gate procedure, end to end</li>
+              <li>pace_gate.py, working code</li>
+              <li>Ledger templates</li>
+            </ul>
+            <div class="cta"></div>
+          </div>
+          <div class="price hot">
+            <span class="tier">PROVNIVA Kit</span>
+            <div class="amt">$59 <small>one-time</small></div>
+            <ul>
+              <li>Full 8-stage protocol</li>
+              <li>Sensor layer + failure-to-test-case conversion</li>
+              <li>Failure ratchet + cost gate</li>
+              <li>Proposal forms with pre-declared criteria (F2P / P2P)</li>
+            </ul>
+            <div class="cta"></div>
+          </div>
+          <div class="price">
+            <span class="tier">PROVNIVA Pro</span>
+            <div class="amt">$99 <small>one-time</small></div>
+            <ul>
+              <li>Everything in Kit — for $40 more</li>
+              <li>Hash-chained evidence packs + regression forensics (git bisect workflow)</li>
+              <li>Anonymized worked examples</li>
+              <li>Evidence appendix — measurements in progress, updated with the results (a null result included)</li>
+            </ul>
+            <div class="cta"></div>
+          </div>
+        </div>
+        <p class="src-note">Prices in USD, one-time. The mechanism is files and discipline — no subscription, no per-seat rent, nothing phones home, the loop runs entirely on your side.</p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap foot-in">
+        <div class="series">
+          <span>BALNIVA — handover</span>
+          <span>DELNIVA — verified compression</span>
+          <span class="here">PROVNIVA — judged evolution</span>
+        </div>
+        <p>PROVNIVA （愛称：プル） is the third kit in the -NIVA line by Utena Inc. BALNIVA carries memory between sessions; DELNIVA compresses with proof nothing was lost; PROVNIVA decides what an agent is allowed to become.</p>
+        <p class="fine">Every change earns its place. · Name smoke-check in progress; formal trademark clearance pending, as with BALNIVA / DELNIVA.</p>
+      </div>
+    </footer>
+
+    <script>
+      /* ---------- Gate simulator ----------
+         Sequential e-value gate (PACE-style): for paired differences d_i,
+         e_i = exp(λ·d_i − λ²/2), E = Π e_i. Adopt when E ≥ 1/α = 20.
+         A mirrored test on −d detects regression. λ = 0.9. */
+      (function(){
+        var THRESH = 20, LAMBDA = 0.9, N = 24;
+        // deterministic seeded RNG so every visitor sees the same trial
+        function rng(seed){ var s = seed >>> 0; return function(){ s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+        function gauss(r){ return (r() + r() + r() + r() - 2) * 0.9; }
+
+        var SCN = {
+          improve: { seed: 1234567, mean: 0.62, sd: 0.55, cost: 8.1,  label: "A real improvement" },
+          noise:   { seed: 987654,  mean: 0.004, sd: 0.85, cost: 2.0, label: "Pure noise" },
+          regress: { seed: 246810,  mean: -0.95, sd: 0.5,  cost: 41.0, label: "A regression in disguise" }
+        };
+        var current = "improve", timer = null;
+
+        var chart = document.getElementById("chart");
+        var grid = document.getElementById("grid");
+        var path = document.getElementById("ePath");
+        var dot = document.getElementById("eDot");
+        var stamp = document.getElementById("stamp");
+        var log = document.getElementById("log");
+        var runBtn = document.getElementById("runBtn");
+        var costFlag = document.getElementById("costFlag");
+        var roPairs = document.getElementById("roPairs"), roE = document.getElementById("roE"),
+            roDelta = document.getElementById("roDelta"), roCost = document.getElementById("roCost");
+
+        // chart geometry: x: 0..24 pairs → 44..548 ; y: log10(e) −1..2 → 216..28
+        function X(i){ return 44 + (i / N) * 504; }
+        function Y(e){ var l = Math.log10(Math.max(e, 0.02)); var t = (l + 1) / 3; return 216 - t * 188; }
+
+        (function buildGrid(){
+          var ns = "http://www.w3.org/2000/svg", s = "";
+          [0.1, 1, 10, 100].forEach(function(e){
+            var y = Y(e);
+            s += '<line x1="44" x2="548" y1="' + y + '" y2="' + y + '" stroke="var(--chart-grid)" stroke-width="1"/>' +
+                 '<text x="38" y="' + (y + 4) + '" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--ink-3)">' + e + '</text>';
+          });
+          for (var i = 0; i <= N; i += 6){
+            s += '<line x1="' + X(i) + '" x2="' + X(i) + '" y1="28" y2="216" stroke="var(--chart-grid)" stroke-width="1"/>' +
+                 '<text x="' + X(i) + '" y="230" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--ink-3)">' + i + '</text>';
+          }
+          grid.innerHTML = s;
+          var tl = document.getElementById("threshLine"), tt = document.getElementById("threshText");
+          tl.setAttribute("y1", Y(THRESH)); tl.setAttribute("y2", Y(THRESH));
+          tt.setAttribute("y", Y(THRESH) - 6);
+        })();
+
+        function reset(){
+          if (timer) { clearInterval(timer); timer = null; }
+          path.setAttribute("d", "");
+          dot.setAttribute("cx", -10);
+          stamp.className = "stamp"; stamp.textContent = "Awaiting trial";
+          costFlag.className = "flag";
+          roPairs.textContent = "0 / " + N; roE.textContent = "1.00";
+          roDelta.textContent = "—"; roCost.textContent = "—";
+          runBtn.disabled = false; runBtn.textContent = "▶ Run the gate";
+        }
+
+        function run(){
+          reset();
+          var sc = SCN[current], r = rng(sc.seed);
+          var diffs = [];
+          for (var i = 0; i < N; i++) diffs.push(sc.mean + gauss(r) * sc.sd);
+          runBtn.disabled = true; runBtn.textContent = "Gate running…";
+          log.innerHTML = "Scenario: " + sc.label + " · α = 0.05 declared · proposer blinded from scoring.\n";
+          var E = 1, Eneg = 1, idx = 0, pts = ["M " + X(0) + " " + Y(1)], sum = 0, done = false;
+
+          timer = setInterval(function(){
+            if (idx >= N || done) {
+              clearInterval(timer); timer = null;
+              if (!done) {
+                stamp.className = "stamp hold"; stamp.textContent = "Inconclusive";
+                log.innerHTML += '<span class="bad">■ VERDICT: INCONCLUSIVE</span> — evidence exhausted at e = ' + E.toFixed(2) + '. The change is NOT adopted. "Not proven" is a complete answer.\n';
+              }
+              runBtn.disabled = false; runBtn.textContent = "▶ Run it again";
+              return;
+            }
+            var d = diffs[idx]; sum += d;
+            E *= Math.exp(LAMBDA * d - LAMBDA * LAMBDA / 2);
+            Eneg *= Math.exp(-LAMBDA * d - LAMBDA * LAMBDA / 2);
+            idx++;
+            pts.push("L " + X(idx) + " " + Y(E));
+            path.setAttribute("d", pts.join(" "));
+            dot.setAttribute("cx", X(idx)); dot.setAttribute("cy", Y(E));
+            roPairs.textContent = idx + " / " + N;
+            roE.textContent = E.toFixed(2);
+            roDelta.textContent = (sum / idx >= 0 ? "+" : "") + (sum / idx).toFixed(3);
+            var c = sc.cost * (idx / N);
+            roCost.textContent = (c >= 0 ? "+" : "") + c.toFixed(1) + "%";
+            if (sc.cost > 25 && idx === Math.ceil(N / 2)) {
+              costFlag.className = "flag on";
+              log.innerHTML += "⚠ COST_FLAG raised at pair " + idx + " — projected unit cost +" + sc.cost.toFixed(0) + "% crosses the +25% line.\n";
+            }
+            if (E >= THRESH) {
+              done = true;
+              stamp.className = "stamp adopt"; stamp.textContent = "Adopt";
+              log.innerHTML += '<span class="ok">■ VERDICT: ADOPT</span> at pair ' + idx + ' — e = ' + E.toFixed(2) + ' ≥ 20. The change earned its place' + (sc.cost > 25 ? ", but the cost flag still requires explicit human approval." : " (cost +" + sc.cost.toFixed(1) + "%, inside the line).") + "\n";
+            } else if (Eneg >= THRESH) {
+              done = true;
+              stamp.className = "stamp reject"; stamp.textContent = "Reject";
+              log.innerHTML += '<span class="bad">■ VERDICT: REJECT</span> at pair ' + idx + ' — the mirrored test crossed e = ' + Eneg.toFixed(2) + '. The rejection is filed as a permanent constraint in the failure ledger.\n';
+            }
+          }, 130);
+        }
+
+        var scnBtns = document.querySelectorAll(".scn");
+        scnBtns.forEach(function(b){
+          b.addEventListener("click", function(){
+            scnBtns.forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
+            b.setAttribute("aria-pressed", "true");
+            current = b.getAttribute("data-scn");
+            reset();
+            log.textContent = "Scenario armed: " + SCN[current].label + ". Run the gate.";
+          });
+        });
+        runBtn.addEventListener("click", run);
+      })();
+
+      /* ---------- Cycle stepper ---------- */
+      (function(){
+        var STAGES = [
+          { k:"SENSE",   t:"Sense — turn work into evidence",
+            b:"Traces of real work (corrections, retries, stalls, cost) are captured in a fixed JSONL schema. No trace, no opinion: a stage that cannot point at evidence does not get to claim a pattern.",
+            w:"Sensor layer — added in scan 3 (trace-to-evidence)." },
+          { k:"PROPOSE", t:"Propose — anyone may suggest, in writing, in advance",
+            b:"A proposal must declare its success criteria, its FAIL_TO_PASS and PASS_TO_PASS cases, and its budget before anything runs. A stall detector routes “stuck” moments to search-and-learn instead of thrashing. Skills earn a promotion proposal at 5 uses + 2 improvements — a threshold, not a feeling.",
+            w:"Routing + thresholds — adapted from muse-active-learning (MIT), hardened here." },
+          { k:"TRIAL",   t:"Trial — paired runs, old against new",
+            b:"The change runs against the incumbent on the same tasks, in pairs. Failure-derived test cases are admitted only if they fail on the old version — an honesty filter against manufactured evidence.",
+            w:"Paired design + honesty filter — added in scan 3." },
+          { k:"JUDGE",   t:"Judge — blind, swapped, calibrated",
+            b:"Judges see evidence packs, never the proposer's identity. Pairs are judged in both orders — the flip rate is the judge's health metric. Each judge carries a measured false-pass rate from human-labelled calibration sets, and scoring sits behind a firewall the proposer cannot read.",
+            w:"Swap-double-judging, calibration records, evaluator firewall — assembled in scan 2." },
+          { k:"GATE",    t:"Gate — the statistical bouncer",
+            b:"A sequential e-value test (PACE-style) decides adoption with a false-adoption rate capped at the α declared in advance. A separate cost gate flags any change pushing unit cost past +25% for explicit human approval. The old “score went up, keep it” ratchet is abolished.",
+            w:"PACE gate — the single highest-value steal, scan 2." },
+          { k:"RATCHET", t:"Ratchet — rejections become law",
+            b:"Every rejection is written into the failure ledger as a permanent constraint with its evidence attached. The loop is forbidden from quietly re-proposing what the ledger has already condemned.",
+            w:"No competing product ships this — verified in scan 3." },
+          { k:"SEDIMENT",t:"Sediment — trusted only after surviving twice",
+            b:"A skill is trusted only after two independent passing sessions, and demoted on a single failure. Each skill carries a utility score; fall below the line and it is retired, not debated. Adopted changes live under version control, so a regression can be bisected to the exact change that caused it.",
+            w:"Trust gate — adapted from MuscleMemory; utility scoring — from Memento-Skills." },
+          { k:"PROVE",   t:"Prove — publish the numbers or stay a claim",
+            b:"Correction rate, cost per task, false-adoption rate: measured against pre-declared bars and written into hash-chained evidence packs. Until the numbers exist, the loop's superiority is a design claim (E1), and the kit says so on its own page.",
+            w:"Evidence ladder E0–E3 — the authors' own discipline, now part of the product." }
+        ];
+        var btns = document.getElementById("cycleBtns");
+        var title = document.getElementById("stageTitle"), body = document.getElementById("stageBody"), bor = document.getElementById("stageBorrow");
+        STAGES.forEach(function(s, i){
+          var b = document.createElement("button");
+          b.className = "stage"; b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+          b.innerHTML = "<small>STAGE " + (i + 1) + "</small>" + s.k;
+          b.addEventListener("click", function(){
+            btns.querySelectorAll(".stage").forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
+            b.setAttribute("aria-pressed", "true");
+            title.textContent = s.t; body.textContent = s.b; bor.textContent = s.w;
+          });
+          btns.appendChild(b);
+        });
+        title.textContent = STAGES[0].t; body.textContent = STAGES[0].b; bor.textContent = STAGES[0].w;
+      })();
+    </script>
+  </body>
+</html>

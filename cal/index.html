@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>CAL — Common AI Language</title>
+<meta name="description" content="CAL is a common format for AI-to-AI handovers, defined by Utena Inc. Measured results with their conditions, the three products built on it, and an honest account of what does not exist yet.">
+<style>
+  :root{
+    --bg:#f4f4f2;
+    --paper:#ffffff;
+    --ink:#17181a;
+    --ink-2:#3f4247;
+    --ink-3:#6b6f75;
+    --line:#d9d9d5;
+    --line-strong:#a9aaa3;
+    --accent:#1f3a6e;
+    --accent-soft:#eceff5;
+    --accent-ink:#ffffff;
+    --table-head:#efefec;
+    --frozen:#1f3a6e;
+    --optional:#6b4e12;
+    --optional-soft:#f6efdc;
+    --band:#14264a;
+    --band-ink:#f4f7fc;
+    --band-2:#aebdd8;
+    --band-line:rgba(255,255,255,.30);
+    --foil:#a9852f;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101112;
+      --paper:#17181a;
+      --ink:#e9eae6;
+      --ink-2:#c2c4bd;
+      --ink-3:#8f9296;
+      --line:#2e3033;
+      --line-strong:#55585c;
+      --accent:#9db8e4;
+      --accent-soft:#1d2432;
+      --accent-ink:#101725;
+      --table-head:#1e1f22;
+      --frozen:#9db8e4;
+      --optional:#d9b45f;
+      --optional-soft:#2c2513;
+      --band:#0a1428;
+      --band-ink:#eef2fa;
+      --band-2:#8fa3c4;
+      --band-line:rgba(255,255,255,.22);
+      --foil:#c8a24e;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family: "Helvetica Neue", Helvetica, Arial, "Segoe UI", sans-serif;
+    font-size:17px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  ::selection{background:var(--accent); color:var(--accent-ink)}
+  .mono{font-family:"SF Mono", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace}
+  .wrap{max-width:880px; margin:0 auto; padding:0 22px}
+  a{color:var(--accent); text-underline-offset:3px}
+  a:hover{text-decoration-thickness:2px}
+  a:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+  .num{font-variant-numeric: tabular-nums}
+
+  /* ---------- Document masthead (navy band) ---------- */
+  .masthead{
+    background:var(--band);
+    color:var(--band-ink);
+    position:relative;
+  }
+  .masthead::after{
+    content:""; position:absolute; left:0; right:0; bottom:0; height:3px;
+    background:var(--foil);
+  }
+  .masthead .wrap{padding-top:38px; padding-bottom:38px}
+  .doc-id{
+    display:flex; flex-wrap:wrap; gap:6px 28px; align-items:baseline;
+    font-family:"SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-size:12px; letter-spacing:.06em; color:var(--band-2);
+    border-bottom:3px double var(--band-line); padding-bottom:16px; margin-bottom:32px;
+  }
+  .doc-id b{color:var(--band-ink); font-weight:700}
+  .doc-id a{color:var(--band-ink); text-underline-offset:3px}
+  .doc-id a:hover{text-decoration-thickness:2px}
+  .doc-title{
+    font-family:"SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-size:16px; font-weight:700; letter-spacing:.24em; margin:0 0 16px;
+    color:var(--band-ink);
+  }
+  .doc-title::before{
+    content:""; display:inline-block; width:9px; height:9px;
+    background:var(--foil); margin-right:14px; vertical-align:1px;
+  }
+  .doc-title span{color:var(--band-2); letter-spacing:.04em; font-weight:400; font-size:13.5px; margin-left:10px}
+  h1{
+    font-size:41px; line-height:1.18; font-weight:700; letter-spacing:-.015em;
+    margin:0 0 18px; max-width:22em; color:var(--band-ink);
+  }
+  .abstract{font-size:17.5px; line-height:1.68; color:var(--band-2); margin:0; max-width:44em}
+  .abstract strong{color:var(--band-ink)}
+
+  /* ---------- Document body (paper sheet) ---------- */
+  .sheet{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-top:none;
+    padding:8px 44px 10px;
+    margin-bottom:40px;
+    box-shadow:0 1px 0 rgba(23,32,54,.04), 0 22px 44px -26px rgba(23,32,54,.28);
+  }
+  section{padding:46px 0 38px; border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:none}
+  .sec-head{
+    display:flex; align-items:center; gap:15px;
+    margin:0 0 20px;
+  }
+  .sec-no{
+    font-family:"SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-size:13.5px; font-weight:700; letter-spacing:.04em;
+    color:var(--accent-ink); background:var(--accent);
+    padding:3px 9px 4px; flex:0 0 auto;
+  }
+  h2{font-size:25px; line-height:1.28; font-weight:700; letter-spacing:-.01em; margin:0}
+  h3{font-size:18px; line-height:1.4; font-weight:700; margin:28px 0 8px}
+  h3:first-of-type{margin-top:6px}
+  p{margin:0 0 15px}
+  p:last-child{margin-bottom:0}
+  .lede{font-size:17.5px; color:var(--ink-2)}
+  ul, ol{margin:0 0 15px; padding-left:22px}
+  li{margin-bottom:7px}
+  li:last-child{margin-bottom:0}
+
+  /* ---------- Family structure (hierarchy tree) ---------- */
+  .tree{margin:28px 0 8px}
+  .tree-root{
+    border:2px solid var(--accent); border-top:5px solid var(--foil);
+    background:var(--paper);
+    padding:18px 22px; max-width:560px; margin:0 auto; text-align:center;
+  }
+  .tree-root .t-name{
+    font-family:"SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-size:20px; font-weight:700; letter-spacing:.2em; margin:0 0 4px;
+  }
+  .tree-root .t-role{font-size:13px; color:var(--ink-3); margin:0 0 6px; letter-spacing:.08em; text-transform:uppercase; font-weight:700}
+  .tree-root .t-desc{font-size:14.5px; color:var(--ink-2); margin:0; line-height:1.55}
+  .tree-stem{width:2px; height:28px; background:var(--accent); margin:0 auto}
+  .tree-children{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:0 18px;
+    border-top:2px solid var(--accent);
+    position:relative;
+  }
+  .child{padding-top:28px; position:relative}
+  .child::before{
+    content:""; position:absolute; top:0; left:50%;
+    width:2px; height:28px; background:var(--accent);
+  }
+  .child-box{
+    border:1px solid var(--line-strong); border-top:3px solid var(--accent);
+    background:var(--paper);
+    padding:16px 16px 14px; height:100%;
+  }
+  .child-box .c-name{
+    font-family:"SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-size:15.5px; font-weight:700; letter-spacing:.1em; margin:0 0 2px;
+  }
+  .child-box .c-role{font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); font-weight:700; margin:0 0 9px}
+  .child-box .c-tag{font-style:italic; font-size:14.5px; margin:0 0 7px}
+  .child-box p{font-size:14px; color:var(--ink-2); line-height:1.55; margin:0 0 8px}
+  .child-box .c-link{display:inline-flex; align-items:center; min-height:40px; font-weight:600; font-size:14.5px}
+  .tree-caption{font-size:13.5px; color:var(--ink-3); text-align:center; margin:18px 0 0}
+
+  /* ---------- Registry / data tables ---------- */
+  .table-scroll{overflow-x:auto; margin:20px 0 22px; border:1px solid var(--line-strong)}
+  table{border-collapse:collapse; width:100%; font-size:14.5px}
+  caption{
+    text-align:left; font-family:"SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-size:12.5px; letter-spacing:.08em; color:var(--ink-3);
+    padding:12px 14px 4px 11px;
+    border-left:3px solid var(--foil);
+  }
+  th, td{border-top:1px solid var(--line); padding:12px 14px; text-align:left; vertical-align:top}
+  thead th{
+    background:var(--band); color:var(--band-ink); border-top:none;
+    font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+    white-space:nowrap;
+  }
+  td.comp{font-family:"SF Mono", ui-monospace, Menlo, Consolas, monospace; font-weight:700; white-space:nowrap}
+  td.ver{font-family:"SF Mono", ui-monospace, Menlo, Consolas, monospace; white-space:nowrap}
+  .status{
+    display:inline-block; font-family:"SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-size:11.5px; font-weight:700; letter-spacing:.08em;
+    border:1px solid currentColor; padding:2px 8px; white-space:nowrap;
+  }
+  .status.frozen{color:var(--frozen); background:var(--accent-soft)}
+  .status.optional{color:var(--optional); background:var(--optional-soft)}
+
+  /* ---------- Status / definition blocks ---------- */
+  .statusblock{
+    border:1px solid var(--line-strong); margin:0 0 24px;
+  }
+  .statusblock .sb-head{
+    display:flex; flex-wrap:wrap; gap:4px 18px; align-items:baseline;
+    background:var(--band); color:var(--band-2);
+    padding:11px 16px;
+    font-family:"SF Mono", ui-monospace, Menlo, Consolas, monospace; font-size:13px;
+  }
+  .statusblock .sb-head b{letter-spacing:.1em; color:var(--band-ink)}
+  .statusblock .sb-body{padding:15px 16px; font-size:15.5px; color:var(--ink-2)}
+  .statusblock .sb-body p{margin:0}
+
+  .defs{border:1px solid var(--line); margin:20px 0 22px}
+  .def{display:grid; grid-template-columns:230px 1fr; border-top:1px solid var(--line)}
+  .def:first-child{border-top:none}
+  .def dt{
+    padding:15px 16px; font-weight:700; font-size:15px;
+    background:var(--accent-soft); border-right:1px solid var(--line);
+  }
+  .def dt .mono{display:block; font-size:12px; color:var(--ink-3); font-weight:400; margin-top:3px; letter-spacing:.05em}
+  .def dd{padding:15px 16px; margin:0; font-size:15.5px; color:var(--ink-2)}
+
+  .note{
+    border:1px solid var(--line-strong); border-top:3px solid var(--accent);
+    background:var(--accent-soft);
+    padding:15px 17px; font-size:14.5px; line-height:1.62; color:var(--ink-2); margin:0 0 24px;
+  }
+  .note strong{color:var(--ink)}
+  .note .note-label{
+    display:block; font-family:"SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-size:11.5px; font-weight:700; letter-spacing:.12em; margin-bottom:6px; color:var(--accent);
+  }
+
+  /* ---------- Measured results ---------- */
+  .result{border-top:1px solid var(--line-strong); padding:24px 0 6px; margin-top:24px}
+  .result:first-of-type{border-top:none; margin-top:4px; padding-top:4px}
+  .result h3{margin-top:0}
+  .figtable td.metric{color:var(--ink-2)}
+  .figtable td.value{
+    font-family:"SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-weight:700; font-size:18px; white-space:nowrap; text-align:right; width:1%;
+    color:var(--accent);
+  }
+  .conditions{font-size:14.5px; color:var(--ink-2)}
+  .conditions strong{color:var(--ink)}
+  .update-head{
+    font-family:"SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-size:12.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--accent); margin:40px 0 0;
+  }
+
+  footer{padding:6px 0 48px}
+  footer .f-line{
+    display:flex; flex-wrap:wrap; gap:4px 24px; justify-content:space-between;
+    border-top:3px double var(--line-strong); padding-top:16px;
+    font-size:13.5px; color:var(--ink-3);
+  }
+  footer .brand{color:var(--accent); font-weight:700}
+
+  @media (max-width:700px){
+    .masthead .wrap{padding-top:30px; padding-bottom:30px}
+    .sheet{padding:4px 20px 6px}
+    h1{font-size:29px}
+    h2{font-size:22px}
+    section{padding:36px 0 30px}
+    .tree-children{grid-template-columns:1fr; border-top:none; border-left:2px solid var(--accent)}
+    .child{padding-top:0; padding-left:26px; margin-top:22px}
+    .child::before{top:12px; left:0; width:26px; height:2px}
+    .tree-stem{margin:0; height:22px}
+    .tree-root{margin:0; text-align:left}
+    .tree-caption{text-align:left}
+    .def{grid-template-columns:1fr}
+    .def dt{border-right:none; border-bottom:1px solid var(--line)}
+    table{font-size:13.5px}
+    th, td{padding:10px 10px}
+    td.comp{white-space:normal}
+    .status{font-size:10.5px; padding:2px 6px}
+    .figtable td.value{font-size:16px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= DOCUMENT MASTHEAD ================= -->
+<header class="masthead">
+  <div class="wrap">
+    <div class="doc-id">
+      <span>DOCUMENT&nbsp; <b>CAL — Common AI Language</b></span>
+      <span>ISSUED BY&nbsp; <b>Utena Inc.</b></span>
+      <span>STATUS&nbsp; <b>Specification open — free of charge</b></span>
+      <span>SPECIFICATION HOME&nbsp; <b><a href="https://github.com/UtenaOS/cal-spec">github.com/UtenaOS/cal-spec</a></b></span>
+    </div>
+    <p class="doc-title">CAL <span>Common AI Language</span></p>
+    <h1>A common format for AI-to-AI handovers</h1>
+    <p class="abstract">When one AI hands work to another, the facts that matter should arrive unchanged — and the receiver should be able to check that they did. CAL is a set of handover formats and working disciplines for exactly that, defined by Utena. We have decided to open the specification free of charge. What we sell is not the spec; it is the products that run on it, and the measurement practice around it.</p>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="sheet">
+
+  <!-- 1. FAMILY STRUCTURE -->
+  <section aria-labelledby="family-h">
+    <div class="sec-head"><span class="sec-no">1.</span><h2 id="family-h">Family structure</h2></div>
+    <p class="lede">CAL is the standard layer, and it is not for sale. On top of it, Utena offers three separate products. Each stands on its own; CAL is the shared foundation of format and method underneath them.</p>
+
+    <div class="tree" role="img" aria-label="Hierarchy diagram: CAL, the parent standard, with three products built on top of it — BALNIVA, DELNIVA, and PROVNIVA.">
+      <div class="tree-root">
+        <p class="t-name">CAL</p>
+        <p class="t-role">Parent standard — open, not for sale</p>
+        <p class="t-desc">The handover format (CAL-H) and the self-management protocol, defined and version-managed by Utena Inc.</p>
+      </div>
+      <div class="tree-stem" aria-hidden="true"></div>
+      <div class="tree-children">
+        <div class="child">
+          <div class="child-box">
+            <p class="c-name">BALNIVA</p>
+            <p class="c-role">Memory handovers</p>
+            <p>Portable AI memory for chat AIs that lose context every new conversation: handovers you can make the AI follow, detect when they break, and repair when they do.</p>
+            <a class="c-link" href="/balniva/">BALNIVA product page →</a>
+          </div>
+        </div>
+        <div class="child">
+          <div class="child-box">
+            <p class="c-name">DELNIVA</p>
+            <p class="c-role">Reduction, with verification</p>
+            <p class="c-tag">“Send less. Prove nothing was lost.”</p>
+            <p>A checker-driven way to shrink handovers and verify that nothing was lost. The product is the verification, not the compression rate.</p>
+            <a class="c-link" href="/delniva/">DELNIVA product page →</a>
+          </div>
+        </div>
+        <div class="child">
+          <div class="child-box">
+            <p class="c-name">PROVNIVA</p>
+            <p class="c-role">Judged self-evolution</p>
+            <p class="c-tag">“Every change earns its place.”</p>
+            <p>A loop of proposals, blind judgment, and a ledger, for improving how an AI setup works. The quality of the judgment is the product. The record-keeping discipline underneath it is based on the self-management protocol measured in §4 — our own in-house measurement, not a customer result.</p>
+            <a class="c-link" href="/provniva/">PROVNIVA product page →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="tree-caption">Figure 1 — The CAL family. The standard is the parent; the three products are built on it and sold separately.</p>
+  </section>
+
+  <!-- 2. WHAT CAL IS -->
+  <section aria-labelledby="what-h">
+    <div class="sec-head"><span class="sec-no">2.</span><h2 id="what-h">What CAL is</h2></div>
+    <p class="lede">CAL has two parts. One governs the document that passes between AIs; the other governs how a single agent manages its own work over a long run.</p>
+
+    <dl class="defs">
+      <div class="def">
+        <dt>CAL-H<span class="mono">the handover format</span></dt>
+        <dd>A format for handover documents between AIs. The facts that must not change in transit — numbers, names, dates, constraints — are frozen as <em>cores</em> and carried verbatim, separately from the prose summary. Because the two are kept apart, an arriving document can be machine-checked: are the cores intact?</dd>
+      </div>
+      <div class="def">
+        <dt>The self-management protocol<span class="mono">the working discipline</span></dt>
+        <dd>A working discipline for agents that run alone for a long time. It defines how to hold state, how to compress and handle large outputs, how to stop and resume work, and how to go back to primary evidence.</dd>
+      </div>
+    </dl>
+
+    <p>Both are defined independently of any single model provider. The format is provider-neutral by design, and is intended to work when sender and receiver are models from different providers — for the scope we have actually measured, see §4.</p>
+  </section>
+
+  <!-- 3. SPECIFICATION STATUS -->
+  <section aria-labelledby="registry-h">
+    <div class="sec-head"><span class="sec-no">3.</span><h2 id="registry-h">Specification status</h2></div>
+    <p class="lede">The components of the specification, their frozen versions, and their current status. Frozen versions are never edited in place.</p>
+
+    <div class="table-scroll">
+      <table>
+        <caption>TABLE 1 — COMPONENT REGISTRY</caption>
+        <thead>
+          <tr><th scope="col">Component</th><th scope="col">Version</th><th scope="col">Status</th><th scope="col">Scope</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="comp">CAL-H</td>
+            <td class="ver">v0.2</td>
+            <td><span class="status frozen">FROZEN</span></td>
+            <td>The handover format: frozen cores carried verbatim, separately from the prose summary.</td>
+          </tr>
+          <tr>
+            <td class="comp">Self-management protocol</td>
+            <td class="ver">v6</td>
+            <td><span class="status frozen">FROZEN</span></td>
+            <td>The working discipline for long-running agents: state, output handling, stop/resume, return to primary evidence.</td>
+          </tr>
+          <tr>
+            <td class="comp">CAL-D2</td>
+            <td class="ver">—</td>
+            <td><span class="status optional">OPTIONAL MODULE</span></td>
+            <td>Prose-density module for handovers. Optional; not part of the frozen core specification. Its measured effect is reported in §4.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Version management, and the rule that frozen versions are never edited in place, are described in §6.</p>
+  </section>
+
+  <!-- 4. MEASURED RESULTS -->
+  <section id="results" aria-labelledby="results-h">
+    <div class="sec-head"><span class="sec-no">4.</span><h2 id="results-h">Measured results, with their conditions</h2></div>
+
+    <div class="note">
+      <span class="note-label">NOTE — HOW THE NUMBERS ON THIS PAGE WERE COUNTED</span>
+      Every figure below is from our own measurements, and each is stated together with its conditions — the size band of the documents, the accounting method, the receiver model family, and the sample it came from. We do not use condition-free numbers on this page: a reduction figure without its conditions is not a claim we make. Two accounting methods appear below. <strong>Marginal accounting</strong> counts only the handover traffic itself. <strong>Full accounting</strong> also charges the fixed costs of the format — profiles and setup material. Where the two disagree, both are shown. Integrity figures measure values arriving unaltered; whether the surrounding prose is sufficient is a separate yardstick, and is not guaranteed by any figure here.
+    </div>
+
+    <div class="result">
+      <h3>4.1&nbsp; The CAL-H handover format — mid-size band</h3>
+      <div class="table-scroll">
+        <table class="figtable">
+          <thead>
+            <tr><th scope="col">Measure</th><th scope="col" style="text-align:right">Result</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="metric">Total tokens vs. natural-language handovers, marginal accounting</td>
+              <td class="value num">−64.3%</td>
+            </tr>
+            <tr>
+              <td class="metric">Same comparison, full accounting (fixed costs of the format charged)</td>
+              <td class="value num">−33.5%</td>
+            </tr>
+            <tr>
+              <td class="metric">Frozen-core integrity — values arriving intact — across the measured scope</td>
+              <td class="value num">100%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="conditions"><strong>Conditions:</strong> 12 previously unused real documents with 136 frozen cores; a single receiver model family (OpenAI-based); zero prior context; 3 runs each. Integrity here means the values were unaltered on arrival. It says nothing about whether the prose around them was sufficient — that is a different measurement, and this figure does not cover it.</p>
+    </div>
+
+    <div class="result">
+      <h3>4.2&nbsp; Across model families</h3>
+      <div class="table-scroll">
+        <table class="figtable">
+          <thead>
+            <tr><th scope="col">Measure</th><th scope="col" style="text-align:right">Result</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="metric">Integrity from the first attempt, in all 15 runs, across three receiver families</td>
+              <td class="value num">100%</td>
+            </tr>
+            <tr>
+              <td class="metric">Efficiency by family, marginal accounting — OpenAI-based</td>
+              <td class="value num">−59.3%</td>
+            </tr>
+            <tr>
+              <td class="metric">Efficiency by family, marginal accounting — Gemini-based</td>
+              <td class="value num">−60.6%</td>
+            </tr>
+            <tr>
+              <td class="metric">Efficiency by family, marginal accounting — open-weight on Groq</td>
+              <td class="value num">−59.3%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="conditions"><strong>Conditions and caveats:</strong> the receiver was varied across three model families — OpenAI-based, Gemini-based, and an OpenAI-based open-weight model running on Groq. The samples were three real-shaped documents built from public information, centered on the mid-size band; the sender was fixed on our side; the Gemini family is n=1.</p>
+    </div>
+
+    <div class="result">
+      <h3>4.3&nbsp; The self-management protocol — long-running work, frozen version v6</h3>
+      <div class="table-scroll">
+        <table class="figtable">
+          <thead>
+            <tr><th scope="col">Measure</th><th scope="col" style="text-align:right">Result</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="metric">Total intake vs. the same work run conventionally, lower-bound accounting</td>
+              <td class="value num">−50.7%</td>
+            </tr>
+            <tr>
+              <td class="metric">Decisive evidence outside the main work that was missed — under the protocol, vs. under conventional operation</td>
+              <td class="value num">0 vs. 4</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="conditions"><strong>Conditions and sensitivity:</strong> one in-house project-inventory task, measured as an intake-based proxy. This result was a thin pass, and we publish its sensitivity with it: <span class="num">−45.6%</span> under the most conservative variant, and <span class="num">−25.9%</span> if the cost of reading the protocol document itself is charged in full. The missed-evidence count comes from the same single task and a single trial — it is not a proof of reproducibility.</p>
+    </div>
+
+    <div class="result">
+      <h3>4.4&nbsp; Where it does not pay</h3>
+      <p>On small, one-off handovers, the format’s fixed cost wins and CAL-H can cost more than natural language; we measured that too. An optional prose-density module (CAL-D2) adds only a small further reduction for steady pairs (<span class="num">−6.8%</span>, marginal accounting) and loses under full accounting. CAL is not a format that always saves.</p>
+    </div>
+
+    <p class="update-head">Measurements update — 2026-12-16</p>
+
+    <div class="result">
+      <h3>4.5&nbsp; Operating loop: checker-gated compression + maturing profile, profile residency (30 handovers)</h3>
+      <p>In our own 30-handover test series (one evolving project state — a fictional internal operations project — with 26 frozen facts and a fixed set of 10 questions per handover; receiver Yukimi (gpt-6-luna), fresh context per handover, a single run per handover (n=1); tokens counted with tiktoken cl100k_base; checking by the canonical DELNIVA checker in CAL-H mode, completeness under the P2b′ definition), a CAL-H operating loop with checker-gated compression and a maturing pair profile used 60.9% fewer marginal tokens in total than a fixed, resend-everything workflow. Its per-handover cost trended down across the series (−12.0% from the opening window to the final five) — not monotonically: the level fell during quiet periods and jumped at peaks of change, and the loop's per-handover level is set by how much changed (roughly 465–492 tokens in the quietest handovers, about 510–560 with two changes, 610 with six). Recall was 10/10 in every run. On completeness, counted misses arising from the checker's value-span matching boundary occurred in both arms across the series (the values themselves were neither wrong nor missing, and recall was unaffected); we do not claim 100% completeness for this series. Under full accounting, the same loop only wins when the profile is kept resident at the receiver and updated by deltas (−47.6% cumulative, break-even at the second handover, under a declared accounting extension that charges resident material once at installation); under the frozen full-accounting definition, which re-charges the profile every time, it was 3.6% worse. These are measurements under stated conditions, not a guarantee for other workloads.</p>
+    </div>
+
+    <div class="result">
+      <h3>4.6&nbsp; Long-running solo agent (48 cycles)</h3>
+      <p>In our own long-running solo-agent test (one agent resuming its own state over 48 cycles on a single fictional software project, the state growing from 23 to 104 frozen facts, advanced by 3–4 change events per cycle (183 in total); worker Yukimi (gpt-6-luna), fresh context per cycle, a single run per arm (n=1); tokens counted with tiktoken cl100k_base; protocol frozen before execution), a CAL-H full stack — self-management protocol, a profile kept resident at the agent and updated by deltas (residency in this series is a declared simulation: each cycle ran in a fresh context, and the marginal accounting charges only the deltas and the rewritten governance sections, exactly as the frozen protocol declares), periodic distillation, and a checker gate before every commit — carried its state for 96.7% fewer marginal tokens than a natural-language full-notes workflow in the final third of the series (87.9% in the first third; the rate rises as the state grows, because the natural-language cost grows with the state while the CAL cost tracks only what changed). Sensitivity, on the same series: with distillation charged into marginal accounting the final-third average is 94.9%, and under a frozen accounting that recognises no residency at all — the full state file read and written every cycle — the final-third reduction is 66.5%. Recall was 240/240 and the pre-commit gate passed 48/48. Under full accounting the same stack loses while the state is small (about 3× the natural-language cost in the first cycle) and crosses over cumulatively at cycle 29 (−22.1% over the series); the gate overhead in this measurement was charged conservatively as the tokens of every artefact fed to the gate, while a checker program running locally consumes no LLM tokens. These are measurements under stated conditions, not a guarantee for other workloads.</p>
+    </div>
+
+    <div class="result">
+      <h3>4.7&nbsp; Third learning loop: procedures improving from failure data (40 handovers, fourth attempt)</h3>
+      <p>In our own test series for the third learning loop — procedures that improve from failure data — a handover procedure accumulated over four measured attempts (revisions adopted under blind judging, a contrast rule added after a value-confusion failure, and a mechanical citation gate added after a citation-omission failure) was frozen and compared against the original fixed procedure over 40 handovers of one evolving fictional project state (27 frozen facts, 12 fixed questions, receiver Yukimi (gpt-6-luna), fresh context per handover, a single run per handover (n=1), tokens counted with tiktoken cl100k_base, checking by the canonical DELNIVA checker in CAL-H mode with completeness under the P2b′ definition, protocol frozen before execution, profile kept resident and updated by deltas). The accumulated procedure used 29.7% fewer marginal tokens in total (32.4% lower per-handover cost across the final eight) and 15.0% fewer under full accounting — the full-accounting figure is under a declared residency extension that charges resident material once at installation, and the comparison was made on terms that include the citation gate's repair tokens in the accumulated procedure's full-accounting total; the actual repair tokens were 0. Recall was 480/480 in both arms, all six sealed same-type-change traps were passed, and the accumulated procedure had zero procedure-caused, zero receiver-caused and zero citation-omission events under a deterministic miss classifier. Across all 80 handovers exactly one miss was counted: at D4 k1, completeness 26/27, classified (c) — a value-span matching artefact, where an occurrence of a shared value, correctly cited for one core, was counted as damage to another core; we do not claim 100% completeness for this series. The first three attempts did not meet their pre-declared pass conditions; each changed the design rather than re-rolling the same conditions, and those nulls stand. Two honest limits: the citation gate never had to catch a draft in this run — every draft was already citation-clean, so its catching ability rests on its self-tests and independent checker-seat verification, not on a live catch — and the contrast rule's preventive effect remains unverified, because the control arm also passed every trap. These are measurements under stated conditions, not a guarantee for other workloads.</p>
+    </div>
+
+    <div class="result">
+      <h3>4.8&nbsp; Real autonomous coding work: BALNIVA's memory method on a coding workload (two runs, 12 sessions each)</h3>
+      <p>In our own measurements on real autonomous coding work — two runs, each a small Python CLI project (standard library only) carried through 12 sequential sessions by a fresh coding agent (receiver Yukimi (gpt-6-luna), a single model family; a single run per arm, n=1; tokens counted with tiktoken cl100k_base) receiving only the codebase and the handover material — the CAL arm, which implements BALNIVA's memory method (a profile installed once at the receiver, a state file holding current values only, and per-session deltas instead of a full resend of prose notes), used 81.8% fewer cumulative full-accounting tokens than the natural-language arm in the second run (8,167 vs 44,919) and 86.7% fewer in the first (7,158 vs 53,705); across the final four sessions the marginal saving was 94.1% and 96.4% respectively. Charged the full state every session instead (frozen accounting), the saving was still 55.0% and 66.8%. Task success was identical (12/12 sessions in both arms in both runs; the hidden acceptance suites — 37 tests in the first run, 34 in the second — passed in full on both final codebases), and recall was equal under the second run's pre-declared scoring (59/60 each; the mechanical string-matching score reported alongside was 54 vs 57 against the CAL arm). The first run's pre-declared verdict was NOT CONFIRMED: its frozen string-matching recall scorer failed the CAL arm 53 vs 55, a gap the diagnostics traced to paraphrase artefacts of the scorer (under a diagnostic semantic rescoring the first run's recall was 59 vs 56); the second run changed only the scoring — acceptable surface forms frozen in advance, a deterministic normaliser, and dual blind judging of the remainder — and repaired a disclosed seed asymmetry (the first run's natural-language seed notes had omitted two facts the CAL profile carried), on fresh material, and confirmed all four pre-declared conditions. Two honest limits: at the first session the CAL arm costs more (the profile is installed once; break-even was session 2 in both runs), and at small scale — briefs of roughly 1–3k tokens in a separate checker-seat pilot — the method showed no saving (+2.3%). The session agents' own model consumption is not observable in this harness and is excluded from every figure. These runs measured a harness implementing the method, not the shipped BALNIVA product, and they are measurements under stated conditions, not a guarantee for other workloads.</p>
+    </div>
+
+    <div class="result">
+      <h3>4.9&nbsp; Combined use: all three loops together, measured</h3>
+      <p>The three loops measured separately in the preceding sections were also run together, in a single combined-use measurement whose protocol — workload, arms, accounting and verdict conditions — was frozen before the run. The workload was a fresh codebase ("shiftlog", a small Python staff shift-log CLI, standard library only) carried through 12 sequential work sessions by a fresh coding agent per session (receiver Yukimi (gpt-6-luna), a single model family; a single run per arm, n=1; tokens counted with tiktoken cl100k_base), with 68 tracked facts (20 seed facts and 48 task facts; seed parity — every seed fact present in every arm's seed material — was verified mechanically at 20/20 before the freeze) and a hidden acceptance suite of 65 tests frozen in advance and never shown to the session agents. Three arms ran the same tasks: a natural-language control (prose notes read and rewritten in full every session; no gate, no procedure); the full combined stack (CAL-H transport — a profile installed once at the receiver, a state file holding current values only, and per-session delta envelopes — plus a checker gate run on every commit, plus a working procedure that could be revised between sessions only from recorded failure data, through a mechanical gate); and the identical stack with the procedure frozen at its initial version for all 12 sessions, which isolates what the learning loop itself adds. Full accounting counts, per session, the handover material under the residency convention (resident material charged once, at installation), the task and probe sheets, the one-time installation of brief, profile and procedure at the first session, any gate-repair reading material, and — for the learning arm only — the evolution input packs and procedure deltas. Against the prose-notes control, the combined stack cost 10,747 tokens in cumulative full accounting against 27,207 (60.5% fewer), and 493 against 12,337 in the final four sessions' marginal accounting (96.0% fewer). Task success was equal (11 of 12 sessions in both arms) and recall, under a pre-declared semantic scoring (acceptable surface forms frozen in advance plus a deterministic normaliser; no item in any arm remained for the blind-judging stage), was equal at 60/60 in both arms; the final regression run passed 64 of 65 hidden tests on every arm's codebase, and the single failed task in every arm was task 6, whose frozen acceptance test is defective: its fixture's first CSV row duplicates a pre-added shift under the duplicate rule the same test file enforces, so the expected ids [1,2,3] are unreachable and every arm produces [1,2] — disclosed in the measurement report, with the frozen suite scored as written. Under a hostile frozen accounting that re-charges the full state file as every session's marginal instead of the delta, with procedure-delta tokens retained, the combined stack still cost less than the control (21,262 vs 27,207). The session agents' own model consumption is not observable in this harness and is excluded from every figure in this section. One result cuts the other way and is part of the record: the frozen-procedure stack cost 7,654 tokens in full accounting — less than the learning stack's 10,747. The difference is almost exactly the measured price of the learning loop in this run: three procedure revisions were made (after sessions 3, 4 and 6), their evolution input packs and procedure deltas cost 3,075 tokens, and the failures they learned from — an early gate-miss chain that began when a superseded seed line was dropped from the state while the frozen critical list still required it, and left the following session missing the new task line — never recurred in either arm, so within these 12 sessions the revisions produced no offsetting saving. The pre-declared verdict is therefore partial: the combined stack is claimed as measured, and no synergy or co-evolution increment is claimed from this run. The separate per-loop measurements in the preceding sections stand unchanged beside this one; no figure here is merged with theirs. This run measured a harness implementing the three methods together, not the shipped products used together, and it is a measurement under stated conditions, not a guarantee for other workloads.</p>
+    </div>
+
+    <div class="result">
+      <p><strong>The standing profile, written compact.</strong> The profile that travels with a CAL-H handover can be written in a compact form. On one real in-house handover payload (95 frozen facts, 24 fixed questions; a single receiver family — Yukimi, gpt-6-luna — with a fresh context per run; tiktoken cl100k_base; the canonical checker, integrity under the P2b′ definition), the current (restored) compact form reduced the profile itself from 861 to 642 tokens (−25.4%; the whole input moved from 4,209 to 3,995). A clause-by-clause audit of the restored form found a counterpart for every clause and every one of the 41 normative elements in the full profile; twelve wording elements are folded rather than carried verbatim, itemized in the measurement note. Across seven runs in total (four with an earlier compact form, three with the restored form), the compact profile passed every time, with integrity 95/95 and recall 24/24, and never scored below the full form. In one earlier replication the full form failed once (94/95) on a receiver slip unrelated to compression; we disclose that rather than claim a quality edge. One payload, one receiver family: other payloads and families are unmeasured for this form, and the figure is a measurement under stated conditions, not a guarantee for other workloads.</p>
+    </div>
+  </section>
+
+  <!-- 5. CERTIFICATION -->
+  <section aria-labelledby="cert-h">
+    <div class="sec-head"><span class="sec-no">5.</span><h2 id="cert-h">Certification</h2></div>
+    <p class="lede">Stated plainly: there is no such thing as CAL certification today.</p>
+
+    <div class="statusblock">
+      <div class="sb-head"><b>CURRENT STAGE: 0</b><span>Internal Measurement Lab</span></div>
+      <div class="sb-body">
+        <p>Inside Utena, we measure our own products and our own handover traffic with the same yardsticks. Nothing more.</p>
+      </div>
+    </div>
+
+    <p>What Utena is designing is a private conformance-testing scheme for the specification. The design names four scopes of testing — format conformance, verified exchange, interoperability of sender–receiver pairs, and long-running operations. That is a design, not a service: no third party can be tested, and no mark can be earned.</p>
+    <p>So this page — and nowhere else — carries no “CAL Certified” or “CAL compliant (certified)” mark. What exists today is the publication of measurements together with their conditions. If and when third-party testing begins, we will announce it here, with its scope and conditions attached.</p>
+  </section>
+
+  <!-- 6. UTENA AS DEFINER -->
+  <section aria-labelledby="definer-h">
+    <div class="sec-head"><span class="sec-no">6.</span><h2 id="definer-h">Utena, as the definer</h2></div>
+    <p>The canonical CAL specification is defined and version-managed by Utena Inc. When a version changes, the reason and the measurements behind it are recorded, and previous versions are kept as history; frozen versions are never edited in place.</p>
+    <p>For the specification itself, we have decided to open it free of charge rather than sell it. The frozen specification documents — CAL-H v0.2, the self-management protocol v6, and CAL-D2 — are published in the specification repository, <a href="https://github.com/UtenaOS/cal-spec">github.com/UtenaOS/cal-spec</a>, together with the measurement methods behind the figures in §4. They are free to read and implement there under CC BY 4.0. Utena’s revenue comes not from the spec, but from the three products that run on it and from measurement and testing know-how.</p>
+  </section>
+
+</div>
+
+<footer>
+  <div class="f-line">
+    <span class="brand">CAL — Common AI Language · Utena Inc.</span>
+    <span>BALNIVA, DELNIVA, and PROVNIVA are products of Utena Inc. built on CAL. Store: <a href="https://utena4.gumroad.com">utena4.gumroad.com</a></span>
+  </div>
+</footer>
+
+</main>
+
+</body>
+</html>

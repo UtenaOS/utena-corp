@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="BALNIVA is a portable memory vault for your AI work: a plain-Markdown folder in your own Google Drive that any AI can read at the start of a session." />
+<link rel="icon" href="data:," />
+<title>BALNIVA — Every new chat starts from zero. Your files don't have to.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500;1,6..72,600&family=Source+Sans+3:wght@400;600;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#faf6ee;
+    --bg-soft:#f3ecdd;
+    --surface:#fffdf8;
+    --surface-2:#ffffff;
+    --ink:#1c2422;
+    --ink-2:#4a5551;
+    --ink-3:#6b7773;
+    --line:#ddd3bf;
+    --line-soft:#e8dfcc;
+    --teal:#0e4f4a;
+    --teal-deep:#093b37;
+    --teal-bright:#147a72;
+    --teal-tint:#e2efec;
+    --teal-tint-2:#d2e6e1;
+    --gold:#b98a2f;
+    --radius:18px;
+    --shadow:0 18px 40px rgba(28,36,34,.08), 0 2px 8px rgba(28,36,34,.05);
+    --shadow-sm:0 8px 24px rgba(28,36,34,.07);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101a18;
+      --bg-soft:#16241f;
+      --surface:#182622;
+      --surface-2:#1c2d29;
+      --ink:#f0eadc;
+      --ink-2:#c9cfc9;
+      --ink-3:#9aa8a2;
+      --line:#33443f;
+      --line-soft:#2a3a36;
+      --teal:#5fc2b6;
+      --teal-deep:#a8ddd4;
+      --teal-bright:#7fd1c5;
+      --teal-tint:#1e3530;
+      --teal-tint-2:#25423b;
+      --gold:#d9a94a;
+      --shadow:0 18px 40px rgba(0,0,0,.35);
+      --shadow-sm:0 8px 24px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Source Sans 3", system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--teal); text-underline-offset:3px}
+  a:hover{color:var(--teal-bright)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  h1,h2,h3,.serif{font-family:"Newsreader", Georgia, "Hiragino Mincho ProN", "Yu Mincho", serif; letter-spacing:-.01em}
+  [lang="ja"]{font-family:"Noto Serif JP", "Hiragino Mincho ProN", serif}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+    min-height:52px;padding:.85rem 1.6rem;border-radius:999px;
+    font-weight:700;font-size:1.02rem;line-height:1.2;text-decoration:none;
+    border:1px solid transparent;cursor:pointer;text-align:center;
+  }
+  .btn-primary{background:var(--teal);color:#fff;box-shadow:0 10px 24px rgba(14,79,74,.28)}
+  @media (prefers-color-scheme: dark){ .btn-primary{background:#e8f3f0;color:#0b2e2a;box-shadow:none} }
+  .btn-primary:hover{background:var(--teal-deep);color:#fff}
+  @media (prefers-color-scheme: dark){ .btn-primary:hover{background:#fff;color:#0b2e2a} }
+  .btn-secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-secondary:hover{border-color:var(--teal);color:var(--teal)}
+  .text-link{font-weight:700;min-height:44px;display:inline-flex;align-items:center;padding:.4rem .2rem}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:56px 0 28px}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:start}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.5rem;
+    font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);
+    margin:0 0 18px;
+  }
+  .eyebrow::before{content:"";width:28px;height:2px;background:var(--teal);display:inline-block}
+  h1{font-size:clamp(2.55rem,5.6vw,4.15rem);line-height:1.04;font-weight:700;margin:0 0 20px}
+  h1 em{font-style:italic;color:var(--teal)}
+  .lede{font-size:1.14rem;line-height:1.7;color:var(--ink-2);margin:0 0 26px;max-width:34rem}
+  .lede strong{color:var(--ink)}
+  .hero-quote{
+    border-left:3px solid var(--gold);
+    margin:28px 0 0;padding:4px 0 4px 18px;max-width:32rem;
+  }
+  .hero-quote p{font-family:"Newsreader", Georgia, serif;font-style:italic;font-size:1.22rem;line-height:1.45;margin:0 0 6px;color:var(--ink)}
+  .hero-quote cite{font-style:normal;font-size:.92rem;color:var(--ink-3);font-family:"Source Sans 3",sans-serif}
+  .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:28px}
+  .hero-cta-note{font-size:.92rem;color:var(--ink-3);margin:10px 0 0}
+  .jp-hero{
+    margin-top:34px;padding-top:22px;border-top:1px solid var(--line-soft);
+    max-width:34rem;
+  }
+  .jp-hero p{font-size:1.08rem;line-height:1.85;font-weight:600;margin:0;color:var(--ink)}
+  .jp-label{font-family:"Source Sans 3",sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:8px}
+
+  /* Vault visual */
+  .vault-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .vault-head{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:16px 20px;border-bottom:1px solid var(--line-soft);background:var(--surface-2);
+  }
+  .vault-head strong{font-size:.95rem}
+  .vault-head span{font-size:.82rem;color:var(--ink-3);white-space:nowrap}
+  .vault-files{list-style:none;margin:0;padding:10px 12px}
+  .vault-files li{
+    display:flex;align-items:center;gap:12px;padding:11px 10px;border-radius:10px;
+  }
+  .vault-files li + li{border-top:1px solid var(--line-soft)}
+  .file-ico{
+    flex:0 0 auto;width:36px;height:36px;border-radius:9px;display:grid;place-items:center;
+    background:var(--teal-tint);color:var(--teal);font-weight:700;font-size:.72rem;letter-spacing:.02em;
+  }
+  .vault-files b{display:block;font-size:.96rem;line-height:1.3}
+  .vault-files small{display:block;color:var(--ink-3);font-size:.86rem;line-height:1.4}
+  .vault-foot{padding:16px 20px 20px;background:var(--teal-tint);border-top:1px solid var(--teal-tint-2)}
+  .vault-foot p{margin:0;font-size:.95rem;line-height:1.55}
+  .vault-foot strong{color:var(--teal-deep)}
+  @media (prefers-color-scheme: dark){ .vault-foot strong{color:var(--teal)} }
+
+  /* ---------- Sections ---------- */
+  section{padding:56px 0}
+  .section-head{max-width:44rem;margin-bottom:32px}
+  .section-head h2{font-size:clamp(1.9rem,3.6vw,2.6rem);line-height:1.15;margin:0 0 12px;font-weight:700}
+  .section-head p{margin:0;color:var(--ink-2);font-size:1.05rem}
+
+  /* Problem / quotes */
+  .problem{background:var(--bg-soft);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .quote-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px 26px 22px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:18px;
+  }
+  .quote-mark{font-family:"Newsreader", Georgia, serif;font-size:3rem;line-height:.6;color:var(--teal);height:22px}
+  .quote-card blockquote{margin:0}
+  .quote-card blockquote p{font-family:"Newsreader", Georgia, serif;font-size:1.42rem;line-height:1.35;font-weight:600;margin:0}
+  .quote-card footer{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+  .quote-card footer span{font-weight:700;font-size:.95rem}
+  .quote-card footer span small{display:block;font-weight:400;color:var(--ink-3)}
+  .source-link{font-size:.9rem;font-weight:700;min-height:44px;display:inline-flex;align-items:center;padding:.35rem 0}
+  .honesty{
+    margin-top:22px;background:var(--surface);border:1px dashed var(--teal);border-radius:14px;
+    padding:18px 20px;font-size:.98rem;line-height:1.6;
+  }
+  .honesty strong{color:var(--teal-deep)}
+  @media (prefers-color-scheme: dark){ .honesty strong{color:var(--teal)} }
+
+  /* How it works */
+  .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .steps li{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+  }
+  .steps li.wide{grid-column:1 / -1}
+  .steps li.highlight{border:2px solid var(--teal);background:var(--teal-tint)}
+  .step-num{
+    display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;
+    background:var(--teal-tint);color:var(--teal);font-weight:700;font-size:.95rem;margin-bottom:14px;
+  }
+  .steps h3{font-size:1.28rem;margin:0 0 8px;line-height:1.3}
+  .steps p{margin:0;color:var(--ink-2)}
+  .pass-line{
+    display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .6rem;
+    background:var(--teal);color:#fff;border-radius:999px;padding:.5rem .95rem;margin-top:14px;
+    font-weight:700;font-size:.95rem;line-height:1.35;
+  }
+  @media (prefers-color-scheme: dark){ .pass-line{background:#a8ddd4;color:#0f1f1c} }
+  .pass-line small{font-weight:600;opacity:.85}
+  .how-note{
+    margin-top:20px;padding:18px 20px;border-radius:14px;background:var(--bg-soft);border:1px solid var(--line-soft);
+    font-size:.98rem;
+  }
+  .how-note p{margin:0}
+
+  /* Cannot do */
+  .cannot{background:var(--surface);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+  .cannot-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+  .cannot-list li{
+    display:flex;gap:14px;padding:18px 0;border-top:1px solid var(--line-soft);align-items:flex-start;
+  }
+  .cannot-list li:nth-child(-n+2){border-top:none;padding-top:4px}
+  .x-mark{
+    flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+    background:#f6e8e2;color:#9a3d22;font-weight:800;font-size:.9rem;margin-top:2px;
+  }
+  @media (prefers-color-scheme: dark){ .x-mark{background:#3a2720;color:#e8a58c} }
+  .cannot-list p{margin:0}
+  .cannot-list strong{color:var(--ink)}
+
+  /* Try it */
+  .try-band{
+    background:var(--teal-deep);color:#fff;border-radius:24px;padding:40px 36px;
+    display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;
+  }
+  @media (prefers-color-scheme: dark){ .try-band{background:#1a2f2b;border:1px solid var(--line)} }
+  .try-band h2{font-size:clamp(1.8rem,3.4vw,2.4rem);margin:0 0 12px;line-height:1.15}
+  .try-band p{margin:0;color:#d9e9e5;line-height:1.7}
+  @media (prefers-color-scheme: dark){ .try-band p{color:var(--ink-2)} }
+  .try-band .btn-primary{background:#fff;color:var(--teal-deep);box-shadow:none}
+  .try-band .btn-primary:hover{background:var(--teal-tint)}
+  .try-includes{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:20px 22px}
+  @media (prefers-color-scheme: dark){ .try-includes{background:var(--surface)} }
+  .try-includes h3{margin:0 0 12px;font-size:1.05rem;font-family:"Source Sans 3",sans-serif}
+  .try-includes ul{margin:0;padding-left:1.15rem}
+  .try-includes li{margin:.35rem 0}
+  .try-meta{font-size:.9rem;color:#c4d9d4;margin-top:14px}
+  @media (prefers-color-scheme: dark){ .try-meta{color:var(--ink-3)} }
+
+  /* Pricing */
+  .pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:stretch}
+  .price-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 24px;display:flex;flex-direction:column;gap:0;box-shadow:var(--shadow-sm);
+  }
+  .price-card.featured{border:2px solid var(--teal);padding:25px 23px}
+  .price-name{font-weight:700;font-size:1rem;margin:0}
+  .price-tag{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+  .price{font-family:"Newsreader", Georgia, serif;font-size:2.15rem;line-height:1;font-weight:700;margin:10px 0 4px}
+  .price small{font-family:"Source Sans 3",sans-serif;font-size:.9rem;font-weight:600;color:var(--ink-3)}
+  .price-desc{color:var(--ink-2);font-size:.96rem;line-height:1.6;margin:10px 0 22px;flex:1}
+  .price-card .btn{width:100%}
+  .pricing-note{margin-top:18px;color:var(--ink-3);font-size:.94rem}
+  .v04-note{
+    margin-top:20px;padding:18px 20px;border-radius:14px;background:var(--bg-soft);border:1px solid var(--line-soft);
+    font-size:.98rem;line-height:1.65;
+  }
+  .v04-note p{margin:0}
+
+  /* Measured results */
+  .measured-text{max-width:54rem;margin:0;color:var(--ink-2);font-size:1.02rem;line-height:1.75}
+
+  /* Expiry Sweep companion */
+  .sweep-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:24px;
+    padding:34px 36px;box-shadow:var(--shadow-sm);
+    display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center;
+  }
+  .sweep-tag{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+  .sweep-card h2{font-size:clamp(1.7rem,3.2vw,2.3rem);line-height:1.15;margin:0 0 12px;font-weight:700}
+  .sweep-card p{margin:0;color:var(--ink-2);line-height:1.7}
+  .sweep-card p strong{color:var(--ink)}
+  .sweep-actions{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+  .sweep-actions .btn{width:100%}
+  .sweep-actions p{font-size:.92rem;color:var(--ink-3);margin:0}
+  .trilogy{margin-top:18px;font-size:.95rem;color:var(--ink-2)}
+  .trilogy strong{color:var(--teal-deep)}
+  @media (prefers-color-scheme: dark){ .trilogy strong{color:var(--teal)} }
+  @media (max-width: 960px){ .sweep-card{grid-template-columns:1fr} }
+  @media (max-width: 640px){ .sweep-card{padding:28px 22px} }
+
+  /* Footer */
+  footer.site{padding:48px 0 56px;border-top:1px solid var(--line-soft)}
+  .footer-inner{max-width:46rem}
+  .footer-inner .tagline{font-family:"Newsreader", Georgia, serif;font-style:italic;font-size:1.18rem;line-height:1.55;margin:0 0 18px}
+  .footer-inner p{margin:.35rem 0;color:var(--ink-2)}
+  .footer-inner a{font-weight:600}
+
+  /* Responsive */
+  @media (max-width: 960px){
+    .hero-grid{grid-template-columns:1fr;gap:36px}
+    .quotes{grid-template-columns:1fr}
+    .pricing-grid{grid-template-columns:1fr 1fr}
+    .try-band{grid-template-columns:1fr}
+  }
+  @media (max-width: 640px){
+    body{font-size:16.5px}
+    .hero{padding-top:36px}
+    section{padding:42px 0}
+    .steps{grid-template-columns:1fr}
+    .cannot-list{grid-template-columns:1fr}
+    .cannot-list li:nth-child(2){border-top:1px solid var(--line-soft);padding-top:18px}
+    .pricing-grid{grid-template-columns:1fr}
+    .try-band{padding:30px 22px}
+    .hero-cta .btn{width:100%}
+    .quote-card blockquote p{font-size:1.32rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">BALNIVA · Portable AI memory</p>
+      <h1>Every new chat starts from zero. <em>Your files don&rsquo;t have to.</em></h1>
+      <p class="lede">BALNIVA is a <strong>portable memory vault for your AI work</strong>: a plain-Markdown folder in your own Google Drive that any AI can read at the start of a session &mdash; so the new chat begins where the last one ended.</p>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://drive.google.com/uc?export=download&id=1bjmeNb9MCODSORb8TQUEVpUvONZUxkKB">Get the free sample &darr;</a>
+        <a class="text-link" href="https://utena4.gumroad.com/l/bstifq">See the Kit &mdash; $59 &rarr;</a>
+      </div>
+      <p class="hero-cta-note">Free sample &middot; ZIP &middot; no signup &middot; yours to keep</p>
+
+      <blockquote class="hero-quote">
+        <p>&ldquo;every time I start a new session, it&rsquo;s like we never met.&rdquo;</p>
+        <cite>&mdash; a ChatGPT user, on the OpenAI Community forum</cite>
+      </blockquote>
+
+      <div class="jp-hero" lang="ja">
+        <span class="jp-label">Japanese</span>
+        <p>新しい会話を開くたびに、また最初から説明し直す。その手間、ファイルに持たせよう。</p>
+      </div>
+    </div>
+
+    <aside class="vault-card" aria-label="What a BALNIVA vault looks like">
+      <div class="vault-head">
+        <strong>Your vault, in your Drive</strong>
+        <span>Plain Markdown</span>
+      </div>
+      <ul class="vault-files">
+        <li>
+          <span class="file-ico">MD</span>
+          <div><b>Index</b><small>What&rsquo;s in the vault, and where</small></div>
+        </li>
+        <li>
+          <span class="file-ico">MD</span>
+          <div><b>The protocol</b><small>How any AI should read and update it</small></div>
+        </li>
+        <li>
+          <span class="file-ico">MD</span>
+          <div><b>Current state</b><small>Where things stand, right now</small></div>
+        </li>
+        <li>
+          <span class="file-ico">MD</span>
+          <div><b>Project notes</b><small>Decisions, constraints, and context</small></div>
+        </li>
+        <li>
+          <span class="file-ico">MD</span>
+          <div><b>Daily log</b><small>What happened, session by session</small></div>
+        </li>
+      </ul>
+      <div class="vault-foot">
+        <p><strong>Start each session with the vault.</strong> The AI reconstructs where things stand before it starts working &mdash; on any provider.</p>
+      </div>
+    </aside>
+  </div>
+</header>
+
+<main>
+  <!-- PROBLEM -->
+  <section class="problem" aria-labelledby="problem-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="problem-title">The problem, in their words</h2>
+        <p>Not our pitch &mdash; the frustration people post about, in public, in their own words.</p>
+      </div>
+
+      <div class="quotes">
+        <article class="quote-card">
+          <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+          <blockquote><p>every new chat starts from zero.</p></blockquote>
+          <footer>
+            <span>@mindinpanic<small>X &middot; 5 Dec 2026</small></span>
+            <a class="source-link" href="https://x.com/mindinpanic/status/2129232097785041049" target="_blank" rel="noopener">View post &rarr;</a>
+          </footer>
+        </article>
+
+        <article class="quote-card">
+          <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+          <blockquote><p>shouldn&rsquo;t forget everything when you switch models</p></blockquote>
+          <footer>
+            <span>@incordai<small>X</small></span>
+            <a class="source-link" href="https://x.com/incordai/status/2129317292961857864" target="_blank" rel="noopener">View post &rarr;</a>
+          </footer>
+        </article>
+
+        <article class="quote-card">
+          <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+          <blockquote><p>you start over.</p></blockquote>
+          <footer>
+            <span>@stretchcloud<small>X</small></span>
+            <a class="source-link" href="https://x.com/stretchcloud/status/2129354631440666755" target="_blank" rel="noopener">View post &rarr;</a>
+          </footer>
+        </article>
+      </div>
+
+      <div class="honesty">
+        <strong>Honest note:</strong> These are users describing the problem &mdash; not reviews of BALNIVA. We have no testimonials yet; the product launched in December 2026.
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="how-title">How it works</h2>
+        <p>One folder, a short protocol, and a test you run yourself.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <span class="step-num">1</span>
+          <h3>Keep one vault</h3>
+          <p>Plain Markdown files in your own Google Drive: an index, the protocol, current state, project notes, a daily log.</p>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <h3>Start each session with the vault</h3>
+          <p>Paste or attach the core files with the included session-start prompt. The AI reconstructs where things stand before it starts working.</p>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <h3>Distill as you go</h3>
+          <p>At the end of a session, the AI drafts the day&rsquo;s record; you save it back (or a file-capable agent writes it directly).</p>
+        </li>
+        <li>
+          <span class="step-num">4</span>
+          <h3>Fix what&rsquo;s missing</h3>
+          <p>Whatever the test misses goes into the vault, not back into your head &mdash; then you run the test again.</p>
+        </li>
+        <li class="wide highlight">
+          <span class="step-num">5</span>
+          <h3>Test the handover</h3>
+          <p>The recall test: a fresh AI, ideally from a different provider, answers questions from the vault alone.</p>
+          <span class="pass-line">Pass line: 80% correct <small>&mdash; a defined test threshold, not a promise.</small></span>
+        </li>
+      </ol>
+
+      <div class="how-note">
+        <p><strong>Note:</strong> BALNIVA instructs and verifies. It does not physically force a chat AI to comply &mdash; compliance is checked by the recall test, and breakage is detected and repaired.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT IT CANNOT DO — before pricing, on purpose -->
+  <section class="cannot" aria-labelledby="cannot-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="cannot-title">What BALNIVA cannot do</h2>
+        <p>Read this before the prices. If any of these is a deal-breaker, the free sample will tell you in five minutes &mdash; before you pay anything.</p>
+      </div>
+
+      <ul class="cannot-list">
+        <li>
+          <span class="x-mark" aria-hidden="true">&times;</span>
+          <p>It cannot stop an AI forgetting <em>inside</em> a single chat. The vault is for crossing sessions, tools and providers.</p>
+        </li>
+        <li>
+          <span class="x-mark" aria-hidden="true">&times;</span>
+          <p>You need to paste or attach the relevant files each time &mdash; chat AIs cannot open your Drive by themselves.</p>
+        </li>
+        <li>
+          <span class="x-mark" aria-hidden="true">&times;</span>
+          <p>Your files stay in your own Google Drive; access and availability follow your Drive settings. BALNIVA adds no server and sees nothing of yours.</p>
+        </li>
+        <li>
+          <span class="x-mark" aria-hidden="true">&times;</span>
+          <p>It cannot restore a personality, or recover chat history that was never written down.</p>
+        </li>
+        <li>
+          <span class="x-mark" aria-hidden="true">&times;</span>
+          <p>The <strong>80%</strong> <span style="white-space:nowrap">(defined test threshold, not a promise)</span> figure is the pass line of the recall test defined in the standard &mdash; a measurement you run, not a guaranteed result.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TRY IT FREE -->
+  <section aria-labelledby="try-title" style="padding-top:56px">
+    <div class="wrap">
+      <div class="try-band">
+        <div>
+          <h2 id="try-title">Try it in 5 minutes &mdash; free</h2>
+          <p>Give the example vault to your AI, ask the questions, score it yourself. That score &mdash; not our copy &mdash; is the argument.</p>
+          <p style="margin-top:22px">
+            <a class="btn btn-primary" href="https://drive.google.com/uc?export=download&id=1bjmeNb9MCODSORb8TQUEVpUvONZUxkKB">Download the free sample &darr;</a>
+          </p>
+          <p class="try-meta">ZIP &middot; no signup &middot; yours to keep</p>
+        </div>
+        <div class="try-includes">
+          <h3>Inside the free sample</h3>
+          <ul>
+            <li>A complete worked example vault</li>
+            <li>The blank starter skeleton</li>
+            <li>The session-start prompt</li>
+            <li>A 5-question recall self-test, with an answer key</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section aria-labelledby="pricing-title" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="pricing-title">Pricing</h2>
+        <p>One-time prices in USD. No subscription, no recurring fees &mdash; pay once, keep it forever.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="price-card">
+          <p class="price-tag">Start here</p>
+          <p class="price-name">Free sample</p>
+          <p class="price">$0</p>
+          <p class="price-desc">The trial above: a complete worked example vault, the blank starter skeleton, the session-start prompt, and a 5-question recall self-test with an answer key.</p>
+          <a class="btn btn-secondary" href="https://drive.google.com/uc?export=download&id=1bjmeNb9MCODSORb8TQUEVpUvONZUxkKB">Download free</a>
+        </article>
+
+        <article class="price-card featured">
+          <p class="price-tag">The standard</p>
+          <p class="price-name">Kit</p>
+          <p class="price">$59 <small>one-time</small></p>
+          <p class="price-desc">The BALNIVA Standard v0.5, skeleton vault, provider guides (ChatGPT, Claude, Gemini, Grok, Hermes Agent, generic file agents), session prompts, structure checker.</p>
+          <a class="btn btn-primary" href="https://utena4.gumroad.com/l/bstifq">Get the Kit</a>
+        </article>
+
+        <article class="price-card">
+          <p class="price-tag">Kit + tools</p>
+          <p class="price-name">Pro</p>
+          <p class="price">$99 <small>one-time</small></p>
+          <p class="price-desc">Everything in Kit, plus the three tools (recall harness, migration wizard, auto-distill) and 1 year of updates. <strong>Bonus included:</strong> the Expiry Sweep automation pack &mdash; the checker and recipes for turning expiring subscription capacity into stockpiled work before it resets.</p>
+          <a class="btn btn-secondary" href="https://utena4.gumroad.com/l/zryqic">Get Pro</a>
+        </article>
+
+        <article class="price-card">
+          <p class="price-tag">Done for you</p>
+          <p class="price-name">Handover audit</p>
+          <p class="price"><small>from</small> $179</p>
+          <p class="price-desc">We run the structure check and a cross-provider recall test on your vault and report the score, with the gaps named.</p>
+          <a class="btn btn-secondary" href="https://utena4.gumroad.com/l/chajyo">Book an audit</a>
+        </article>
+      </div>
+
+      <div class="v04-note">
+        <p><strong>Now shipping: Standard v0.5</strong> &mdash; one new opt-in chapter over an unchanged core (&sect;&sect;1&ndash;8 are unchanged from v0.4). &sect;9 Knowledge placement and long-running handovers: how the memory method runs long, multi-session work. Every piece of knowledge has exactly one home at a time &mdash; a vault layer, or the work&rsquo;s own working set &mdash; and moves only through the standard&rsquo;s gates. Repeated work runs on a profile installed once at the reader, a state file holding current values only, and per-session deltas instead of a resend of the whole history; at the end of each session the state is captured, every movement leaves a record at the time it happens, and promotion into long-term memory happens only through the distillation gate &mdash; nothing is promoted automatically. The v0.4 chapters remain part of the standard: &sect;7 Retention schedule (how long a record may go on acting as current &mdash; expiry never deletes, and disposal happens only with the owner&rsquo;s approval; its default periods are provisional re-verification cycles, not validated retention periods) and &sect;8 Contradiction inventory (a periodic stocktake that finds where your vault disagrees with itself).</p>
+      </div>
+
+      <p class="pricing-note">All sales are through Gumroad. The free sample downloads directly &mdash; no Gumroad account, no signup.</p>
+    </div>
+  </section>
+
+  <!-- MEASURED -->
+  <section aria-labelledby="measured-title" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="measured-title">Measured: the method on real coding work (2026-12-16)</h2>
+      </div>
+      <p class="measured-text">We measured this method on real autonomous coding work in our own tests (two runs; each a small Python CLI project carried through 12 sequential sessions by a fresh coding agent, one model family, a single run per arm, n=1; the measured arm was a harness implementing this method, not this product). Against a natural-language notes workflow, the method&rsquo;s cumulative handover cost under full accounting was 81.8% lower in the second run (8,167 vs 44,919 tokens) and 86.7% lower in the first (7,158 vs 53,705); charged the full state every session instead (frozen accounting), the savings were still 55.0% and 66.8%. Task success was identical (12/12 sessions in both arms in both runs; the hidden acceptance suites passed in full on both final codebases), and recall was equal under the second run&rsquo;s pre-declared scoring (59/60 each; the mechanical string-matching score reported alongside was 54 vs 57 against the method&rsquo;s arm). The first run&rsquo;s pre-declared verdict was NOT CONFIRMED: its frozen string-matching recall scorer failed the method&rsquo;s arm 53 vs 55, a gap the diagnostics traced to paraphrase artefacts of the scorer; the second run changed only the scoring &mdash; acceptable surface forms frozen in advance, a deterministic normaliser, and dual blind judging of the remainder &mdash; and repaired a disclosed seed asymmetry (the first run&rsquo;s natural-language seed notes had omitted two facts the CAL profile carried), both declared in advance, on fresh material, and confirmed all four pre-declared conditions. Two honest limits: at the first session the method costs more (the profile is installed once; break-even was session 2 in both runs), and at small scale &mdash; briefs of roughly 1&ndash;3k tokens in a separate pilot &mdash; we measured no saving (+2.3%). These are measurements under stated conditions, not a guarantee for other workloads.</p>
+    </div>
+  </section>
+
+  <!-- THE THREE LOOPS, MEASURED TOGETHER -->
+  <section aria-labelledby="loops-title" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="loops-title">The three loops, measured together</h2>
+      </div>
+      <p class="measured-text">BALNIVA&rsquo;s memory method is one of three learning loops in the CAL family &mdash; memory (BALNIVA), verification (DELNIVA), and procedure learning (PROVNIVA). We measured them running together, not just separately, in a combined-use run frozen in advance. The workload was a new codebase (&ldquo;shiftlog&rdquo;, a staff-shift logging CLI) carried through 12 consecutive sessions per arm, each session executed by a fresh-context receiver (Yukimi, gpt-6-luna; one run, n=1; tokens counted with tiktoken cl100k_base), with 68 tracked facts and 65 hidden acceptance tests frozen before the run and never shown to the session executors. The three arms: NL (the control) &mdash; prose notes, fully re-read and fully re-written every session, with no gate and no procedure; FULL &mdash; CAL-H transport (a resident profile, current-value-only state, and per-session delta envelopes), a checker gate on every commit, and a procedure that may be revised only from recorded failure data, through a mechanical procedure gate; CAL-FIXED &mdash; the identical stack with the procedure frozen at v1 for all 12 sessions. In full accounting (resident material charged once, at installation), FULL cost 10,747 tokens against NL&rsquo;s 27,207 (&minus;60.5%); in the final four sessions&rsquo; marginal accounting, FULL cost 493 against NL&rsquo;s 12,337 (&minus;96.0%). Task success was 11/12 in both FULL and NL, and recall was 60/60 in both &mdash; scored under the frozen protocol-v2 semantic scoring (frozen acceptable forms plus a normaliser; no item in any arm reached the blind-judging stage). The single failed task in every arm was task 6: its frozen acceptance-test fixture conflicts with a duplicate rule imposed by the same file, making the expected IDs unreachable, so all arms failed the same test identically (64/65 in the final regression) &mdash; disclosed in the report. Under a hostile frozen accounting that re-charges the full state every session, FULL still cost less than NL (21,262 vs 27,207). One result cuts the other way and is part of the record: CAL-FIXED cost 7,654 in full accounting &mdash; less than FULL&rsquo;s 10,747 (FULL was 40.4% more expensive). Of that 3,093-token gap, the learning loop&rsquo;s own price &mdash; the three procedure revisions&rsquo; evolution input packs and procedure deltas &mdash; accounts for 3,075 tokens; the remaining 18 is a post-repair state-size difference. And the failures those revisions learned from (two early gate misses) never recurred in either arm, so within these 12 sessions the learning loop did not pay for itself. We therefore claim the combined stack, measured &mdash; and no synergy increment from this run. The arms in this run were a test harness implementing the three methods, not the three shipped products used together. The separate per-loop measurements stand unchanged beside this one; no figure here is merged with theirs.</p>
+    </div>
+  </section>
+
+  <!-- THE COMPLETE CAL EDITION -->
+  <section aria-labelledby="cal-edition-title" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="cal-edition-title">The complete CAL edition</h2>
+      </div>
+      <p class="measured-text">The three methods are also operated together as one working discipline &mdash; the complete CAL edition (cal-stack). Its defining rules select per situation rather than switching everything on always: a handover that is small or one-off stays in natural language, because CAL&rsquo;s fixed costs do not pay in that band; the machinery is applied in the bands where the measurements say it pays. BALNIVA&rsquo;s memory method is the memory layer of that discipline. The selection rules are part of the discipline&rsquo;s own definition &mdash; cal-stack is not a fourth product.</p>
+    </div>
+  </section>
+
+  <!-- EXPIRY SWEEP — FREE COMPANION + PRO BONUS -->
+  <section aria-labelledby="sweep-title" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sweep-card">
+        <div>
+          <p class="sweep-tag">Free companion &middot; Pro bonus</p>
+          <h2 id="sweep-title">Use it before it expires: Expiry Sweep</h2>
+          <p>Subscription allowances don&rsquo;t roll over. In one real monthly cycle we measured, <strong>$98.96 of a $100 API credit pool was on track to expire unused</strong> &mdash; only $1.04 had been spent. Expiry Sweep is the routine that turns that expiring capacity into stockpiled work &mdash; drafts, summaries, checks &mdash; before the reset date, instead of losing it.</p>
+          <p class="trilogy">The three pieces fit together: <strong>Expiry Sweep</strong> (use it before it expires) &rarr; <strong>BALNIVA</strong> (keep it) &rarr; <strong>DELNIVA</strong> (hand it over, lighter).</p>
+        </div>
+        <div class="sweep-actions">
+          <a class="btn btn-primary" href="https://utena4.gumroad.com/l/sxdgqa">Get the free Expiry Sweep pack &rarr;</a>
+          <p>Free pack: the renewal-date ledger, a month-end backlog template, the manual routine, and the worked example behind the $98.96 figure. BALNIVA Pro buyers also get the automation pack &mdash; the generalised checker and recipes &mdash; included in their download.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap footer-inner">
+    <p class="tagline">BALNIVA &mdash; from <em>balneum Mariae</em>, the alchemist&rsquo;s gentle water bath: memory warmed slowly, never scorched, handed intact to the next mind.</p>
+    <p><strong>BALNIVA by Utena Inc.</strong> &middot; Store: <a href="https://utena4.gumroad.com">https://utena4.gumroad.com</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
