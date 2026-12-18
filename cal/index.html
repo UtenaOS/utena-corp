@@ -530,6 +530,47 @@
     <div class="result">
       <p><strong>The standing profile, written compact.</strong> The profile that travels with a CAL-H handover can be written in a compact form. On one real in-house handover payload (95 frozen facts, 24 fixed questions; a single receiver family — Yukimi, gpt-6-luna — with a fresh context per run; tiktoken cl100k_base; the canonical checker, integrity under the P2b′ definition), the current (restored) compact form reduced the profile itself from 861 to 642 tokens (−25.4%; the whole input moved from 4,209 to 3,995). A clause-by-clause audit of the restored form found a counterpart for every clause and every one of the 41 normative elements in the full profile; twelve wording elements are folded rather than carried verbatim, itemized in the measurement note. Across seven runs in total (four with an earlier compact form, three with the restored form), the compact profile passed every time, with integrity 95/95 and recall 24/24, and never scored below the full form. In one earlier replication the full form failed once (94/95) on a receiver slip unrelated to compression; we disclose that rather than claim a quality edge. One payload, one receiver family: other payloads and families are unmeasured for this form, and the figure is a measurement under stated conditions, not a guarantee for other workloads.</p>
     </div>
+
+    <p class="update-head">Measurements update — 2026-12-18</p>
+
+    <div class="result">
+      <h3>4.10&nbsp; The large band, measured directly: sustained operation at a ~7,400-token state (12 handovers)</h3>
+      <div class="table-scroll">
+        <table class="figtable">
+          <thead>
+            <tr><th scope="col">Measure</th><th scope="col" style="text-align:right">Result</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="metric">Series total vs. natural-language full resend, residency accounting (resident material charged once)</td>
+              <td class="value num">−83.7%</td>
+            </tr>
+            <tr>
+              <td class="metric">Same comparison, frozen accounting (resident material re-charged in full at every handover)</td>
+              <td class="value num">−46.1%</td>
+            </tr>
+            <tr>
+              <td class="metric">Final four handovers — per-handover marginal average, 986.25 vs. 7,919.25 tokens</td>
+              <td class="value num">−87.5%</td>
+            </tr>
+            <tr>
+              <td class="metric">Break-even against the natural-language arm</td>
+              <td class="value num">1st handover, under both accountings</td>
+            </tr>
+            <tr>
+              <td class="metric">Recall, both arms (12 fixed questions × 12 handovers)</td>
+              <td class="value num">144/144</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="conditions"><strong>Conditions and caveats:</strong> one newly constructed fictional project state (an outdoor music festival; 90 frozen facts growing to 93; the prose state 7,268–7,425 tokens; receiver input about 7,800–8,000 tokens per handover), carried through 12 handovers; receiver Yukimi (gpt-6-luna), a single model family, fresh context per handover, one run per arm (n=1); tokens counted with tiktoken cl100k_base; protocol and pass conditions frozen in advance. The CAL-H arm used a resident profile in the restored compact form (716 tokens), a current-values block (2,487–2,577 tokens), per-handover deltas the receiver applied to reconstruct the current state, and a checker gate before every send (all 12 packages passed the canonical checker on first construction; the gate caught nothing in this series). Series totals: 15,504 vs. 95,139 tokens under residency accounting; 51,241 vs. 95,139 under frozen accounting. The break-even came at the first handover under both accountings because the prose state (about 7,400 tokens) was roughly three times the current-values block (about 2,500 tokens), so installing the resident material — the 716-token profile plus the block — already cost less than one full prose resend. The CAL arm's completeness was full at every handover. The natural-language arm's completeness, under the frozen strict ruler, recorded 9/92 and 10/93 at two handovers; inspecting the outputs showed the receiver had copied the facts' sentence-final polite ending into its value listings — a form deviation, not a loss of values (a diagnostic rescoring reads 92/92 and 93/93). The comparison's instruments differ by arm, as the measurement note records: recall was scored by the checker for the CAL arm and by containment matching for the natural-language arm, and the natural-language arm's completeness ruler is not the CAL arm's P2b′ definition. The band-dependence cuts both ways: at small scale (briefs of roughly 1–3k tokens in a separate pilot) the same formal transport cost more than prose (+2.3%). This run measured a harness implementing the method, not the shipped products. The full record, with conditions, is published in the free CAL specification repository (methods/measurements-2026-12-18.md). These are measurements under stated conditions, not a guarantee for other workloads.</p>
+    </div>
+
+    <div class="result">
+      <h3>4.11&nbsp; The compact profile on a second receiver model</h3>
+      <p>The compact-profile measurement above was re-run under its identical frozen protocol — the same real in-house handover payload (95 frozen facts, 24 fixed questions), the same questions and scoring (the canonical checker, integrity under the P2b′ definition; tiktoken cl100k_base), three runs per arm, fresh context per run — with a single change: the receiver model, Yukimi gpt-6.1-terra in place of gpt-6-luna. The restored compact form passed all three of its runs with integrity 95/95 and recall 24/24 and no defects, and the full form passed all three of its runs as well; the token figures reproduced exactly (the profile itself 861 → 642; the whole input 4,209 → 3,995). The restored form's cumulative record is now six of six runs across the two models. Both models belong to the same provider's line: this is a second model within that line, not a cross-provider result — the cross-family measurement in §4.2 is a separate, earlier one — and receiver families from other providers remain unmeasured for this payload. One payload, two models of one provider: a measurement under stated conditions, not a guarantee for other workloads.</p>
+    </div>
   </section>
 
   <!-- 5. CERTIFICATION -->
