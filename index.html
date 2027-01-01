@@ -586,6 +586,15 @@
         display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between;
         font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--ink-faint);
       }
+      .footer-programs { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+      .footer-program-badge {
+        display: inline-block; vertical-align: top;
+        margin-top: 16px;
+        background: #fff; padding: 6px 10px; border-radius: 6px;
+      }
+      .footer-program-badge img { display: block; width: auto; height: 34px; }
+      .footer-nvidia-badge { background: #fff; padding: 24px; border-radius: 6px; }
+      .footer-nvidia-badge img { display: block; width: auto; height: 87px; }
 
       /* ---------- Reveal motion ----------
          Content is visible by default. JavaScript "arms" only the blocks
@@ -843,6 +852,14 @@
         <div class="footer-bottom">
           <span>© 2025 Utena Inc. All rights reserved.</span>
           <span>ONOJO, FUKUOKA, JAPAN</span>
+        </div>
+        <div class="footer-programs">
+          <div class="footer-program-badge">
+            <img src="media/microsoft-for-startups-badge.jpg" width="400" height="171" alt="Microsoft for Startups member">
+          </div>
+          <div class="footer-nvidia-badge">
+            <img src="media/nvidia-inception-badge.png" width="501" height="217" alt="NVIDIA Inception member">
+          </div>
         </div>
       </div>
     </footer>
